@@ -1,51 +1,133 @@
-from .exceptions import EmptyNameError
-from .exceptions import InvalidTaskTransitionError
+"""Modèle des entrées du Bullet Journal : tâches, événements et notes."""
+
+from abc import ABC, abstractmethod
+from datetime import date, datetime, time
 from enum import Enum
-from datetime import datetime
+from typing import Optional
+from uuid import uuid4
 
-class Entry:
+from .exceptions import EmptyNameError, InvalidTaskTransitionError
 
-    def __init__(self, id, name, description, log_date):
-        self.id = id
-        self.name = name
-        self.description = description
-        self.creation_date = datetime.now()
-        self.log_date = log_date
 
 class TaskStatus(Enum):
+    """États possibles du cycle de vie d'une tâche."""
+
     TODO = "À faire"
     COMPLETED = "Terminée"
+    MIGRATED = "Migrée"
+    SCHEDULED = "Planifiée"
+    ABANDONED = "Abandonnée"
 
-class Task(Entry):
 
-    def __init__(self,id, name,description,creaDtae,logDate):
+class Entry(ABC):
+    """Classe de base abstraite de toutes les entrées du journal."""
 
-        if not name:
+    def __init__(self, name: str, description: str, log_date: date) -> None:
+        if not name or not name.strip():
             raise EmptyNameError("Le nom est obligatoire !")
-        super().__init__(id, name, description, log_date)
-        self.status = "À faire"
-
-    def display(self):
-
-        print("Nom :", self.name)
-        print("Statut :", self.status)
+        self._id: str = str(uuid4())
+        self._name: str = name.strip()
+        self._description: str = description
+        self._creation_date: datetime = datetime.now()
+        self._log_date: date = log_date
 
     @property
-    def status(self):
-        return self.__status
+    def id(self) -> str:
+        """Identifiant unique, en lecture seule."""
+        return self._id
 
-    def mark_as_completed(self):
-        if self.__status == TaskStatus.ABANDONED:
-        raise InvalidTaskTransitionError(
-            "Impossible de terminer une tâche abandonnée."
+    @property
+    def name(self) -> str:
+        """Nom de l'entrée."""
+        return self._name
+
+    @property
+    def description(self) -> str:
+        """Description de l'entrée."""
+        return self._description
+
+    @property
+    def creation_date(self) -> datetime:
+        """Date et heure de création, en lecture seule."""
+        return self._creation_date
+
+    @property
+    def log_date(self) -> date:
+        """Jour du log auquel appartient l'entrée."""
+        return self._log_date
+
+    @abstractmethod
+    def symbol(self) -> str:
+        """Symbole de rapid logging de l'entrée."""
+
+    def __str__(self) -> str:
+        return f"{self.symbol()} {self._name}"
+
+
+class Task(Entry):
+    """Tâche avec un état qui évolue selon des règles précises."""
+
+    _SYMBOLS = {
+        TaskStatus.TODO: "•",
+        TaskStatus.COMPLETED: "×",
+        TaskStatus.MIGRATED: ">",
+        TaskStatus.SCHEDULED: "<",
+        TaskStatus.ABANDONED: "~",
+    }
+
+    def __init__(self, name: str, description: str, log_date: date) -> None:
+        super().__init__(name, description, log_date)
+        self._status: TaskStatus = TaskStatus.TODO
+
+    @property
+    def status(self) -> TaskStatus:
+        """État actuel de la tâche."""
+        return self._status
+
+    def symbol(self) -> str:
+        return self._SYMBOLS[self._status]
+
+    def mark_as_completed(self) -> None:
+        """Termine la tâche (interdit si elle est abandonnée)."""
+        if self._status == TaskStatus.ABANDONED:
+            raise InvalidTaskTransitionError(
+                "Impossible de terminer une tâche abandonnée."
+            )
+        self._status = TaskStatus.COMPLETED
+
+    def mark_as_todo(self) -> None:
+        """Remet la tâche à faire."""
+        self._status = TaskStatus.TODO
+
+    def __str__(self) -> str:
+        return (
+            f"{self.symbol()} {self.name}\n"
+            f"  Description : {self.description}\n"
+            f"  Statut : {self.status.value}"
         )
-        self.__status = TaskStatus.COMPLETED
 
-    def mark_as_todo(self):
-        self.__status = TaskStatus.TODO
-    def __str__(self):
-    return (
-        f"Nom : {self.name}\n"
-        f"Description : {self.description}\n"
-        f"Statut : {self.status.value}"
-    )
+
+class Event(Entry):
+    """Événement avec une date et, éventuellement, une heure."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        log_date: date,
+        event_date: date,
+        event_time: Optional[time] = None,
+    ) -> None:
+        super().__init__(name, description, log_date)
+        self._event_date = event_date
+        self._event_time = event_time
+
+    def symbol(self) -> str:
+        return "○"
+
+
+class Note(Entry):
+    """Note simple, sans état."""
+
+    def symbol(self) -> str:
+        return "–"
