@@ -50,10 +50,6 @@ class Journal:
     def complete_task(self, entry_id: str) -> None:
         
             entry = self.get_entry(entry_id)
-            if self._status == TaskStatus.ABANDONED:
-                raise InvalidTaskTransitionError(
-                "Impossible de terminer une tâche abandonnée."
-            )
             if not isinstance(entry, Task):
                 raise InvalidEntryTypeError(
                 "Impossible de terminer cette entrée : ce n'est pas une tâche."
