@@ -43,11 +43,8 @@ class Journal:
             ) from None
 
     def remove_entry(self, entry_id: str) -> None:
-        if not isinstance(entry_id,str)or not entry_id:
-            raise EntryNotFoundError("Impossible cette entrée n'existe pas"
-            )
+        
         entry = self.get_entry(entry_id)
-
         del self._entries[entry.id]
 
     def complete_task(self, entry_id: str) -> None:
