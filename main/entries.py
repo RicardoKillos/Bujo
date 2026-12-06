@@ -13,10 +13,10 @@ class TaskStatus(Enum):
     """États possibles."""
 
     TODO = "À faire"
-    COMPLETED = "Terminée"
+    DONE = "Terminée"
     MIGRATED = "Migrée"
     SCHEDULED = "Planifiée"
-    ABANDONED = "Abandonnée"
+    CANCELLED = "Abandonnée"
 
 
 class Entry(ABC):
@@ -69,10 +69,10 @@ class Task(Entry):
 
     _SYMBOLS = {
         TaskStatus.TODO: "•",
-        TaskStatus.COMPLETED: "×",
+        TaskStatus.DONE: "×",
         TaskStatus.MIGRATED: ">",
         TaskStatus.SCHEDULED: "<",
-        TaskStatus.ABANDONED: "~",
+        TaskStatus.CANCELLED: "~",
     }
 
     def __init__(self, name: str, description: str, log_date: date) -> None:
