@@ -18,3 +18,6 @@ class InvalidDateError(BujoError):
 class InvalidEntryTypeError(BujoError):
     
     pass
+    
+class EntryAlreadyExistsError(BujoError):
+    pass
