@@ -1,4 +1,5 @@
 from .exceptions import EmptyNameError
+from .exceptions import InvalidTaskTransitionError
 from enum import Enum
 from datetime import datetime
 
@@ -34,6 +35,10 @@ class Task(Entry):
         return self.__status
 
     def mark_as_completed(self):
+        if self.__status == TaskStatus.ABANDONED:
+        raise InvalidTaskTransitionError(
+            "Impossible de terminer une tâche abandonnée."
+        )
         self.__status = TaskStatus.COMPLETED
 
     def mark_as_todo(self):
