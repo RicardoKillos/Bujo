@@ -7,7 +7,6 @@ from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
     InvalidEntryTypeError,
-    InvalidTaskTransitionError,
 )
 
 
