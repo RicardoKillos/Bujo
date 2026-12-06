@@ -10,7 +10,7 @@ from .exceptions import EmptyNameError, InvalidTaskTransitionError
 
 
 class TaskStatus(Enum):
-    """États possibles du cycle de vie d'une tâche."""
+    """États possibles."""
 
     TODO = "À faire"
     COMPLETED = "Terminée"
@@ -20,7 +20,7 @@ class TaskStatus(Enum):
 
 
 class Entry(ABC):
-    """Classe de base abstraite de toutes les entrées du journal."""
+    """Class de toutes les entrées du journal."""
 
     def __init__(self, name: str, description: str, log_date: date) -> None:
         if not name or not name.strip():
