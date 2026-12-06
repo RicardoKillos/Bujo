@@ -14,3 +14,7 @@ class InvalidTaskTransitionError(BujoError):
 
 class InvalidDateError(BujoError):
     pass
+
+class InvalidEntryTypeError(BujoError):
+    
+    pass
