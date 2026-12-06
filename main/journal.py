@@ -7,6 +7,7 @@ from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
     InvalidEntryTypeError,
+    InvalidTaskTransitionError,
 )
 
 
@@ -42,14 +43,6 @@ class Journal:
             ) from None
 
     def remove_entry(self, entry_id: str) -> None:
-        """Supprime une entrée du journal.
-
-        Args:
-            entry_id: Identifiant de l'entrée à supprimer.
-
-        Raises:
-            EntryNotFoundError: si l'entrée n'existe pas.
-        """
         if not isinstance(entry_id,str)or not entry_id:
             raise EntryNotFoundError("Impossible cette entrée n'existe pas"
             )
