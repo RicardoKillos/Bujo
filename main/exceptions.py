@@ -1,23 +1,29 @@
+"""Exceptions personnalisées du Bullet Journal."""
+
+
 class BujoError(Exception):
-    pass
+    """Exception de base pour toutes les erreurs du Bullet Journal."""
 
 
 class EmptyNameError(BujoError):
-    pass
+    """Levée lorsqu'une entrée est créée avec un nom vide."""
 
 
 class EntryNotFoundError(BujoError):
-    pass
-  
+    """Levée lorsqu'une entrée demandée est introuvable."""
+
+
 class InvalidTaskTransitionError(BujoError):
-    pass
+    """Levée lors d'un changement d'état de tâche interdit."""
+
 
 class InvalidDateError(BujoError):
-    pass
+    """Levée lorsqu'une date fournie est invalide."""
+
 
 class InvalidEntryTypeError(BujoError):
-    
-    pass
-    
+    """Levée lorsqu'un objet n'est pas du type d'entrée attendu."""
+
+
 class EntryAlreadyExistsError(BujoError):
-    pass
+    """Levée lorsqu'une entrée avec le même identifiant existe déjà."""
