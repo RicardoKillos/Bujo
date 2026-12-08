@@ -11,12 +11,10 @@ from .exceptions import (
 
 
 class Journal:
-
     def __init__(self) -> None:
         self._entries: Dict[str, Entry] = {}
 
     def add_entry(self, entry: Entry) -> str:
-
         if not isinstance(entry, Entry):
             raise InvalidEntryTypeError(
                 "L'objet ajouté doit être une entrée du Bullet Journal."
@@ -30,7 +28,6 @@ class Journal:
         return entry.id
 
     def get_entry(self, entry_id: str) -> Entry:
-
         if not isinstance(entry_id, str) or not entry_id:
             raise EntryNotFoundError("L'identifiant fourni est invalide.")
 
@@ -42,16 +39,15 @@ class Journal:
             ) from None
 
     def remove_entry(self, entry_id: str) -> None:
-
         entry = self.get_entry(entry_id)
         del self._entries[entry.id]
 
     def complete_task(self, entry_id: str) -> None:
-
         entry = self.get_entry(entry_id)
         if not isinstance(entry, Task):
             raise InvalidEntryTypeError(
-                "Impossible de terminer cette entrée : ce n'est pas une tâche."
+                "Impossible de terminer cette entrée : "
+                "ce n'est pas une tâche."
             )
         entry.mark_as_completed()
 
@@ -61,12 +57,20 @@ class Journal:
 
     def list_tasks(self) -> List[Task]:
         """Renvoie toutes les tâches du journal."""
-        return [entry for entry in self._entries.values() if isinstance(entry, Task)]
+        return [
+            entry
+            for entry in self._entries.values()
+            if isinstance(entry, Task)
+        ]
 
     def list_pending_tasks(self) -> List[Task]:
         """Renvoie uniquement les tâches encore à faire."""
-        return [task for task in self.list_tasks() if task.status == TaskStatus.TODO]
+        return [
+            task
+            for task in self.list_tasks()
+            if task.status == TaskStatus.TODO
+        ]
 
     def __len__(self) -> int:
         """Renvoie le nombre total d'entrées du journal."""
-        return len(self._entries)
+        return len
