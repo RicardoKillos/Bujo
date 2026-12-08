@@ -1,1 +1,1 @@
-class TaskState(Enum)
+"""Package principal du Bullet Journal."""
