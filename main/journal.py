@@ -11,10 +11,14 @@ from .exceptions import (
 
 
 class Journal:
+    """Conteneur principal gérant les entrées du Bullet Journal."""
+
     def __init__(self) -> None:
+        """Initialise un journal vide."""
         self._entries: Dict[str, Entry] = {}
 
     def add_entry(self, entry: Entry) -> str:
+        """Ajoute une entrée au journal et retourne son identifiant."""
         if not isinstance(entry, Entry):
             raise InvalidEntryTypeError(
                 "L'objet ajouté doit être une entrée du Bullet Journal."
@@ -28,6 +32,7 @@ class Journal:
         return entry.id
 
     def get_entry(self, entry_id: str) -> Entry:
+        """Récupère une entrée à partir de son identifiant."""
         if not isinstance(entry_id, str) or not entry_id:
             raise EntryNotFoundError("L'identifiant fourni est invalide.")
 
@@ -39,10 +44,12 @@ class Journal:
             ) from None
 
     def remove_entry(self, entry_id: str) -> None:
+        """Supprime une entrée du journal à partir de son identifiant."""
         entry = self.get_entry(entry_id)
         del self._entries[entry.id]
 
     def complete_task(self, entry_id: str) -> None:
+        """Marque une tâche du journal comme terminée."""
         entry = self.get_entry(entry_id)
         if not isinstance(entry, Task):
             raise InvalidEntryTypeError(
