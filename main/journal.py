@@ -11,13 +11,13 @@ from .exceptions import (
 
 
 class Journal:
-    
+
     def __init__(self) -> None:
         self._entries: Dict[str, Entry] = {}
 
     def add_entry(self, entry: Entry) -> str:
-        
-    if not isinstance(entry, Entry):
+
+        if not isinstance(entry, Entry):
             raise InvalidEntryTypeError(
                 "L'objet ajouté doit être une entrée du Bullet Journal."
             )
@@ -30,7 +30,7 @@ class Journal:
         return entry.id
 
     def get_entry(self, entry_id: str) -> Entry:
-        
+
         if not isinstance(entry_id, str) or not entry_id:
             raise EntryNotFoundError("L'identifiant fourni est invalide.")
 
@@ -42,18 +42,18 @@ class Journal:
             ) from None
 
     def remove_entry(self, entry_id: str) -> None:
-        
+
         entry = self.get_entry(entry_id)
         del self._entries[entry.id]
 
     def complete_task(self, entry_id: str) -> None:
-        
-            entry = self.get_entry(entry_id)
-            if not isinstance(entry, Task):
-                raise InvalidEntryTypeError(
+
+        entry = self.get_entry(entry_id)
+        if not isinstance(entry, Task):
+            raise InvalidEntryTypeError(
                 "Impossible de terminer cette entrée : ce n'est pas une tâche."
             )
-            entry.mark_as_completed()
+        entry.mark_as_completed()
 
     def list_entries(self) -> List[Entry]:
         """Renvoie toutes les entrées du journal."""
@@ -70,5 +70,3 @@ class Journal:
     def __len__(self) -> int:
         """Renvoie le nombre total d'entrées du journal."""
         return len(self._entries)
-
-    
