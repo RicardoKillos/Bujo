@@ -1,4 +1,4 @@
-"""Journal :  des entrées du Bullet Journal."""
+"""Gestion du journal contenant les entrées du Bullet Journal."""
 
 from typing import Dict, List
 
