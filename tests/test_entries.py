@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from bujo.entries import Task, TaskStatus
-from bujo.exceptions import EmptyNameError, InvalidTaskTransitionError
+from main.entries import Task, TaskStatus
+from main.exceptions import EmptyNameError, InvalidTaskTransitionError
 
 
 def test_new_task_is_todo():
