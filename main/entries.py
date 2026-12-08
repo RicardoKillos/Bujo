@@ -10,7 +10,7 @@ from .exceptions import EmptyNameError, InvalidTaskTransitionError
 
 
 class TaskStatus(Enum):
-    """États possibles."""
+    """Statut possible d'une tâche."""
 
     TODO = "À faire"
     DONE = "Terminée"
@@ -20,9 +20,12 @@ class TaskStatus(Enum):
 
 
 class Entry(ABC):
-    """Class de toutes les entrées du journal."""
+    """Classe abstraite de base pour toutes les entrées du journal."""
 
-    def __init__(self, name: str, description: str, log_date: date) -> None:
+    def __init__(
+        self, name: str, description: str, log_date: date
+    ) -> None:
+        """Initialise une entrée du journal."""
         if not name or not name.strip():
             raise EmptyNameError("Le nom est obligatoire !")
         self._id: str = str(uuid4())
@@ -61,6 +64,7 @@ class Entry(ABC):
         """Symbole de rapid logging de l'entrée."""
 
     def __str__(self) -> str:
+        """Retourne la représentation textuelle de l'entrée."""
         return f"{self.symbol()} {self._name}"
 
 
@@ -75,7 +79,10 @@ class Task(Entry):
         TaskStatus.CANCELLED: "~",
     }
 
-    def __init__(self, name: str, description: str, log_date: date) -> None:
+    def __init__(
+        self, name: str, description: str, log_date: date
+    ) -> None:
+        """Initialise une tâche à l'état à faire."""
         super().__init__(name, description, log_date)
         self._status: TaskStatus = TaskStatus.TODO
 
@@ -85,21 +92,23 @@ class Task(Entry):
         return self._status
 
     def symbol(self) -> str:
+        """Retourne le symbole associé au statut actuel de la tâche."""
         return self._SYMBOLS[self._status]
 
     def mark_as_completed(self) -> None:
         """Termine la tâche (interdit si elle est abandonnée)."""
-        if self._status == TaskStatus.ABANDONED:
+        if self._status == TaskStatus.CANCELLED:
             raise InvalidTaskTransitionError(
                 "Impossible de terminer une tâche abandonnée."
             )
-        self._status = TaskStatus.COMPLETED
+        self._status = TaskStatus.DONE
 
     def mark_as_todo(self) -> None:
         """Remet la tâche à faire."""
         self._status = TaskStatus.TODO
 
     def __str__(self) -> str:
+        """Retourne la représentation détaillée de la tâche."""
         return (
             f"{self.symbol()} {self.name}\n"
             f"  Description : {self.description}\n"
@@ -118,11 +127,13 @@ class Event(Entry):
         event_date: date,
         event_time: Optional[time] = None,
     ) -> None:
+        """Initialise un événement avec sa date et son heure optionnelle."""
         super().__init__(name, description, log_date)
         self._event_date = event_date
         self._event_time = event_time
 
     def symbol(self) -> str:
+        """Retourne le symbole de rapid logging d'un événement."""
         return "○"
 
 
@@ -130,4 +141,5 @@ class Note(Entry):
     """Note simple, sans état."""
 
     def symbol(self) -> str:
+        """Retourne le symbole de rapid logging d'une note."""
         return "–"
