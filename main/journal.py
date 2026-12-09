@@ -57,6 +57,8 @@ class Journal:
                 "ce n'est pas une tâche."
             )
         entry.mark_as_completed()
+    def migrate_task(self, entry-id: str) -> None:
+        
 
     def list_entries(self) -> List[Entry]:
         """Renvoie toutes les entrées du journal."""
