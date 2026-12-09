@@ -107,7 +107,7 @@ class Task(Entry):
         "Migre la tache"
         if self._status != TaskStatus.TODO:
             raise InvalidTaskTransitionError(
-                "Seule une tâche à faire peut être annulée."
+                "Seule une tâche à faire peut être migrée."
             )
         self._status = TaskStatus.MIGRATED
         
@@ -115,7 +115,7 @@ class Task(Entry):
         "Permet de planifier une tache"
         if self._status != TaskStatus.TODO:
             raise InvalidTaskTransitionError(
-                "Seule une tâche à faire peut être annulée."
+                "Seule une tâche à faire peut être planifiée."
             )
         self._status = TaskStatus.SCHEDULED
         
