@@ -102,7 +102,19 @@ class Task(Entry):
                 "Impossible de terminer une tâche abandonnée."
             )
         self._status = TaskStatus.DONE
-
+        
+    def mark_as_migrated(self) -> None:
+        "Migre la tache"
+        self.status = TaskStatus.MIGRATED
+        
+    def mark_as_scheduled(self) -> None:
+        "Permet de planifier une tache"
+        self.status = TaskStatus.SCHEDULED
+        
+    def mark_as_cancelled(self) -> None:
+        "Permet d'annuler une tache"
+        self.status = TaskStatus.CANCELLED
+        
     def mark_as_todo(self) -> None:
         """Remet la tâche à faire."""
         self._status = TaskStatus.TODO
