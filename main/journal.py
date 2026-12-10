@@ -57,13 +57,27 @@ class Journal:
                 "ce n'est pas une tâche."
             )
         entry.mark_as_completed()
-    def migrate_task(self, entry-id: str) -> None:
-        
+    def migrate_task(self, entry_id: str) -> None:
+        entry = self.get_entry(entry_id)
         if not isinstance(entry, Task):
-        raise InvalidEntryTypeError(
-            "Seule une tâche peut être migrée."
-        )
+            raise InvalidEntryTypeError(
+                "Seule une tâche peut être migrée."
+            )
         entry.mark_as_migrated()
+    def schedule_task(self, entry_id: str) -> None:
+        entry = self.get_entry(entry_id)
+        if not isinstance(entry, Task):
+            raise InvalidEntryTypeError(
+                "Seule une tâche peut être planifiée."
+            )
+        entry.mark_as_scheduled()
+    def cancelled_task(self, entry_id: str) -> None:
+        entry = self.get_entry(entry_id)
+        if not isinstance(entry, Task):
+            raise InvalidEntryTypeError(
+                "Seule une tâche peut être annulée."
+            )
+        entry.mark_as_cancelled()
 
     def list_entries(self) -> List[Entry]:
         """Renvoie toutes les entrées du journal."""
