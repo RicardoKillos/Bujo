@@ -59,6 +59,11 @@ class Journal:
         entry.mark_as_completed()
     def migrate_task(self, entry-id: str) -> None:
         
+        if not isinstance(entry, Task):
+        raise InvalidEntryTypeError(
+            "Seule une tâche peut être migrée."
+        )
+        entry.mark_as_migrated()
 
     def list_entries(self) -> List[Entry]:
         """Renvoie toutes les entrées du journal."""
