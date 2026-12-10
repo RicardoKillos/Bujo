@@ -6,7 +6,7 @@ from enum import Enum
 from typing import Optional
 from uuid import uuid4
 
-from .exceptions import EmptyNameError, InvalidTaskTransitionError
+from .exceptions import EmptyNameError, InvalidTaskTransitionError, InvalidDateError
 
 
 class TaskStatus(Enum):
@@ -57,6 +57,8 @@ class Entry(ABC):
     @property
     def log_date(self) -> date:
         """Jour du log auquel appartient l'entrée."""
+        if not isinstance(log_date, date) or isinstance(log_date, datetime):
+            raise InvalidDateError("La date du journal est invalide.")
         return self._log_date
 
     @abstractmethod
@@ -153,9 +155,21 @@ class Event(Entry):
     ) -> None:
         """Initialise un événement avec sa date et son heure optionnelle."""
         super().__init__(name, description, log_date)
+        if not isinstance(event_date, date) or isinstance(event_date, datetime):
+            raise InvalidDateError("La date de l'événement est invalide.")
+
+        if event_time is not None and not isinstance(event_time, time):
+            raise InvalidDateError("L'heure de l'événement est invalide.")
         self._event_date = event_date
         self._event_time = event_time
-
+        
+    @property
+    def event_date(self) -> date:
+        return self._event_date
+    @property   
+    def event_time(self) -> Optional[time]:
+        return self._event_time
+        
     def symbol(self) -> str:
         """Retourne le symbole de rapid logging d'un événement."""
         return "○"
