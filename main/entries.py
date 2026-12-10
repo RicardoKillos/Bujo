@@ -6,7 +6,11 @@ from enum import Enum
 from typing import Optional
 from uuid import uuid4
 
-from .exceptions import EmptyNameError, InvalidTaskTransitionError, InvalidDateError
+from .exceptions import (
+    EmptyNameError,
+    InvalidDateError,
+    InvalidTaskTransitionError,
+)
 
 
 class TaskStatus(Enum):
@@ -28,6 +32,8 @@ class Entry(ABC):
         """Initialise une entrée du journal."""
         if not name or not name.strip():
             raise EmptyNameError("Le nom est obligatoire !")
+        if not isinstance(log_date, date) or isinstance(log_date, datetime):
+            raise InvalidDateError("La date du journal est invalide.")
         self._id: str = str(uuid4())
         self._name: str = name.strip()
         self._description: str = description
@@ -57,8 +63,6 @@ class Entry(ABC):
     @property
     def log_date(self) -> date:
         """Jour du log auquel appartient l'entrée."""
-        if not isinstance(log_date, date) or isinstance(log_date, datetime):
-            raise InvalidDateError("La date du journal est invalide.")
         return self._log_date
 
     @abstractmethod
@@ -104,31 +108,31 @@ class Task(Entry):
                 "Impossible de terminer une tâche abandonnée."
             )
         self._status = TaskStatus.DONE
-        
+
     def mark_as_migrated(self) -> None:
-        "Migre la tache"
+        """Migre la tâche."""
         if self._status != TaskStatus.TODO:
             raise InvalidTaskTransitionError(
                 "Seule une tâche à faire peut être migrée."
             )
         self._status = TaskStatus.MIGRATED
-        
+
     def mark_as_scheduled(self) -> None:
-        "Permet de planifier une tache"
+        """Planifie la tâche."""
         if self._status != TaskStatus.TODO:
             raise InvalidTaskTransitionError(
                 "Seule une tâche à faire peut être planifiée."
             )
         self._status = TaskStatus.SCHEDULED
-        
+
     def mark_as_cancelled(self) -> None:
-        "Permet d'annuler une tache"
+        """Annule la tâche."""
         if self._status != TaskStatus.TODO:
             raise InvalidTaskTransitionError(
                 "Seule une tâche à faire peut être annulée."
             )
         self._status = TaskStatus.CANCELLED
-        
+
     def mark_as_todo(self) -> None:
         """Remet la tâche à faire."""
         self._status = TaskStatus.TODO
@@ -155,21 +159,26 @@ class Event(Entry):
     ) -> None:
         """Initialise un événement avec sa date et son heure optionnelle."""
         super().__init__(name, description, log_date)
-        if not isinstance(event_date, date) or isinstance(event_date, datetime):
+        if isinstance(event_date, datetime) or not isinstance(
+            event_date, date
+        ):
             raise InvalidDateError("La date de l'événement est invalide.")
 
         if event_time is not None and not isinstance(event_time, time):
             raise InvalidDateError("L'heure de l'événement est invalide.")
         self._event_date = event_date
         self._event_time = event_time
-        
+
     @property
     def event_date(self) -> date:
+        """Date de l'événement."""
         return self._event_date
-    @property   
+
+    @property
     def event_time(self) -> Optional[time]:
+        """Heure optionnelle de l'événement."""
         return self._event_time
-        
+
     def symbol(self) -> str:
         """Retourne le symbole de rapid logging d'un événement."""
         return "○"
