@@ -46,3 +46,14 @@ def test_add_duplicate_entry_raises():
 
     with pytest.raises(EntryAlreadyExistsError):
         journal.add_entry(task)
+
+
+def test_get_entry_invalid_or_unknown_id_raises():
+    """Vérifie qu'un identifiant invalide ou inconnu lève EntryNotFound."""
+    journal = Journal()
+    with pytest.raises(EntryNotFoundError):
+        journal.get_entry("")
+    with pytest.raises(EntryNotFoundError):
+        journal.get_entry(123)
+    with pytest.raises(EntryNotFoundError):
+        journal.get_entry("id-inexistant")
