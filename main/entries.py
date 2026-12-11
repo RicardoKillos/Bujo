@@ -201,3 +201,10 @@ class Note(Entry):
     def symbol(self) -> str:
         """Retourne le symbole de rapid logging d'une note."""
         return "–"
+
+    def __str__(self) -> str:
+        """Retourne la représentation détaillée de la note."""
+        return (
+            f"{self.symbol()} {self.name}\n"
+            f"  Description : {self.description}"
+        )
