@@ -2,7 +2,7 @@
 
 from typing import Dict, List
 
-from .entries import Entry, Task, TaskStatus
+from .entries import Entry, Event, Note, Task, TaskStatus
 from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
