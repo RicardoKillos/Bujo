@@ -183,6 +183,17 @@ class Event(Entry):
         """Retourne le symbole de rapid logging d'un événement."""
         return "○"
 
+    def __str__(self) -> str:
+        """Retourne la représentation détaillée de l'événement."""
+        when = str(self._event_date)
+        if self._event_time is not None:
+            when = f"{when} à {self._event_time.strftime('%H:%M')}"
+        return (
+            f"{self.symbol()} {self.name}\n"
+            f"  Description : {self.description}\n"
+            f"  Date : {when}"
+        )
+
 
 class Note(Entry):
     """Note simple, sans état."""
