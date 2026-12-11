@@ -18,3 +18,14 @@ def test_journal_starts_empty():
     journal = Journal()
     assert len(journal) == 0
     assert journal.list_entries() == []
+
+
+def test_add_and_get_entry():
+    """Vérifie l'ajout et la récupération d'une entrée par identifiant."""
+    journal = Journal()
+    task = Task("Courses", "Lait", date(2026, 12, 1))
+
+    entry_id = journal.add_entry(task)
+    assert entry_id == task.id
+    assert len(journal) == 1
+    assert journal.get_entry(entry_id) is task
