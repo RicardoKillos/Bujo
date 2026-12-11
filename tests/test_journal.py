@@ -72,3 +72,59 @@ def test_remove_entry():
         journal.get_entry(entry_id)
     with pytest.raises(EntryNotFoundError):
         journal.remove_entry(entry_id)
+
+def test_task_actions_via_journal():
+    """Vérifie complete, migrate, schedule et cancel depuis Journal."""
+    journal = Journal()
+    t_done = Task("T1", "", date(2026, 12, 1))
+    t_mig = Task("T2", "", date(2026, 12, 1))
+    t_sched = Task("T3", "", date(2026, 12, 1))
+    t_cancel = Task("T4", "", date(2026, 12, 1))
+
+    for task in (t_done, t_mig, t_sched, t_cancel):
+        journal.add_entry(task)
+
+    journal.complete_task(t_done.id)
+    journal.migrate_task(t_mig.id)
+    journal.schedule_task(t_sched.id)
+    journal.cancel_task(t_cancel.id)
+
+    assert t_done.status == TaskStatus.DONE
+    assert t_mig.status == TaskStatus.MIGRATED
+    assert t_sched.status == TaskStatus.SCHEDULED
+    assert t_cancel.status == TaskStatus.CANCELLED
+
+
+def test_task_actions_on_non_task_raise():
+    """Vérifie que les actions de tâche échouent sur une Note."""
+    journal = Journal()
+    note = Note("Idée", "Texte", date(2026, 12, 1))
+    note_id = journal.add_entry(note)
+
+    with pytest.raises(InvalidEntryTypeError):
+        journal.complete_task(note_id)
+    with pytest.raises(InvalidEntryTypeError):
+        journal.migrate_task(note_id)
+    with pytest.raises(InvalidEntryTypeError):
+        journal.schedule_task(note_id)
+    with pytest.raises(InvalidEntryTypeError):
+        journal.cancel_task(note_id)
+
+
+def test_list_filters():
+    """Vérifie le filtrage par type d'entrée et par tâche en attente."""
+    journal = Journal()
+    t1 = Task("À faire", "", date(2026, 12, 1))
+    t2 = Task("Finie", "", date(2026, 12, 1))
+    event = Event("RDV", "", date(2026, 12, 1), date(2026, 12, 10))
+    note = Note("Note", "", date(2026, 12, 1))
+
+    for entry in (t1, t2, event, note):
+        journal.add_entry(entry)
+    journal.complete_task(t2.id)
+
+    assert len(journal.list_entries()) == 4
+    assert journal.list_tasks() == [t1, t2]
+    assert journal.list_pending_tasks() == [t1]
+    assert journal.list_events() == [event]
+    assert journal.list_notes() == [note]
