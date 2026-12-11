@@ -73,6 +73,7 @@ def test_remove_entry():
     with pytest.raises(EntryNotFoundError):
         journal.remove_entry(entry_id)
 
+
 def test_task_actions_via_journal():
     """Vérifie complete, migrate, schedule et cancel depuis Journal."""
     journal = Journal()

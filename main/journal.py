@@ -104,7 +104,7 @@ class Journal:
             for task in self.list_tasks()
             if task.status == TaskStatus.TODO
         ]
-    
+
     def list_events(self) -> List[Event]:
         """Renvoie tous les événements du journal."""
         return [
