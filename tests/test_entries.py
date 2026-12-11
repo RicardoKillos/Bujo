@@ -1,12 +1,15 @@
 """Tests unitaires pour les entrées du Bullet Journal."""
 
-from datetime import date
+from datetime import date, datetime, time
 
 import pytest
 
-from main.entries import Task, TaskStatus
-from main.exceptions import EmptyNameError, InvalidTaskTransitionError
-
+from main.entries import Event, Note, Task, TaskStatus
+from main.exceptions import (
+    EmptyNameError,
+    InvalidDateError,
+    InvalidTaskTransitionError,
+)
 
 def test_new_task_is_todo():
     """Vérifie qu'une nouvelle tâche démarre au statut TODO."""
