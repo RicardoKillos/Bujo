@@ -57,3 +57,18 @@ def test_get_entry_invalid_or_unknown_id_raises():
         journal.get_entry(123)
     with pytest.raises(EntryNotFoundError):
         journal.get_entry("id-inexistant")
+
+
+def test_remove_entry():
+    """Vérifie la suppression d'une entrée existante et l'erreur si absente."""
+    journal = Journal()
+    note = Note("Mémo", "Penser aux clés", date(2026, 12, 1))
+    entry_id = journal.add_entry(note)
+
+    journal.remove_entry(entry_id)
+    assert len(journal) == 0
+
+    with pytest.raises(EntryNotFoundError):
+        journal.get_entry(entry_id)
+    with pytest.raises(EntryNotFoundError):
+        journal.remove_entry(entry_id)
