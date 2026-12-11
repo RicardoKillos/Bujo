@@ -36,3 +36,13 @@ def test_add_invalid_entry_type_raises():
     journal = Journal()
     with pytest.raises(InvalidEntryTypeError):
         journal.add_entry("pas une entrée")
+
+
+def test_add_duplicate_entry_raises():
+    """Vérifie qu'ajouter deux fois la même entrée lève une erreur."""
+    journal = Journal()
+    task = Task("Courses", "", date(2026, 12, 1))
+    journal.add_entry(task)
+
+    with pytest.raises(EntryAlreadyExistsError):
+        journal.add_entry(task)
