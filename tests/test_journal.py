@@ -29,3 +29,10 @@ def test_add_and_get_entry():
     assert entry_id == task.id
     assert len(journal) == 1
     assert journal.get_entry(entry_id) is task
+
+
+def test_add_invalid_entry_type_raises():
+    """Vérifie qu'ajouter un objet non-Entry lève InvalidEntryTypeError."""
+    journal = Journal()
+    with pytest.raises(InvalidEntryTypeError):
+        journal.add_entry("pas une entrée")
