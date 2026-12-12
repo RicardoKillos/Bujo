@@ -75,3 +75,10 @@ def list_tasks(self) -> List[Task]:
             if isinstance(entry, Task)
         ]
 
+def list_pending_tasks(self) -> List[Task]:
+        """Renvoie les tâches encore à faire du Daily Log."""
+        return [
+            task
+            for task in self.list_tasks()
+            if task.status == TaskStatus.TODO
+        ]
