@@ -52,3 +52,29 @@ def test_daily_log_add_get_remove_and_errors():
     assert len(daily) == 0
     with pytest.raises(EntryNotFoundError):
         daily.remove_entry(entry_id)
+
+def test_daily_log_filters_and_render():
+    """Vérifie les filtres par type et l'affichage rapid logging."""
+    day = date(2026, 12, 12)
+    daily = DailyLog(day)
+    t1 = Task("À faire", "", day, Signifier.PRIORITY)
+    t2 = Task("Faite", "", day)
+    t2.mark_as_completed()
+    event = Event("Réunion", "", day, day)
+    note = Note("Idée", "", day, Signifier.IDEA)
+
+    for entry in (t1, t2, event, note):
+        daily.add_entry(entry)
+
+    assert daily.list_entries() == [t1, t2, event, note]
+    assert daily.list_tasks() == [t1, t2]
+    assert daily.list_pending_tasks() == [t1]
+    assert daily.list_events() == [event]
+    assert daily.list_notes() == [note]
+
+    rendered = daily.render()
+    assert "=== Daily Log : 2026-12-12 ===" in rendered
+    assert "* • À faire" in rendered
+    assert "× Faite" in rendered
+    assert "○ Réunion (2026-12-12)" in rendered
+    assert "! – Idée" in rendered
