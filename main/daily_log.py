@@ -62,3 +62,16 @@ def remove_entry(self, entry_id: str) -> None:
         """Supprime une entrée du Daily Log par son identifiant."""
         entry = self.get_entry(entry_id)
         del self._entries[entry.id]
+
+def list_entries(self) -> List[Entry]:
+        """Renvoie toutes les entrées du Daily Log."""
+        return list(self._entries.values())
+
+def list_tasks(self) -> List[Task]:
+        """Renvoie toutes les tâches du Daily Log."""
+        return [
+            entry
+            for entry in self._entries.values()
+            if isinstance(entry, Task)
+        ]
+
