@@ -46,8 +46,7 @@ class DailyLog:
         self._entries[entry.id] = entry
         return entry.id
 
-
-def get_entry(self, entry_id: str) -> Entry:
+    def get_entry(self, entry_id: str) -> Entry:
         """Récupère une entrée du Daily Log par son identifiant."""
         if not isinstance(entry_id, str) or not entry_id:
             raise EntryNotFoundError("L'identifiant fourni est invalide.")
@@ -58,16 +57,16 @@ def get_entry(self, entry_id: str) -> Entry:
                 f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
             ) from None
 
-def remove_entry(self, entry_id: str) -> None:
+    def remove_entry(self, entry_id: str) -> None:
         """Supprime une entrée du Daily Log par son identifiant."""
         entry = self.get_entry(entry_id)
         del self._entries[entry.id]
 
-def list_entries(self) -> List[Entry]:
+    def list_entries(self) -> List[Entry]:
         """Renvoie toutes les entrées du Daily Log."""
         return list(self._entries.values())
 
-def list_tasks(self) -> List[Task]:
+    def list_tasks(self) -> List[Task]:
         """Renvoie toutes les tâches du Daily Log."""
         return [
             entry
@@ -75,7 +74,7 @@ def list_tasks(self) -> List[Task]:
             if isinstance(entry, Task)
         ]
 
-def list_pending_tasks(self) -> List[Task]:
+    def list_pending_tasks(self) -> List[Task]:
         """Renvoie les tâches encore à faire du Daily Log."""
         return [
             task
@@ -83,7 +82,7 @@ def list_pending_tasks(self) -> List[Task]:
             if task.status == TaskStatus.TODO
         ]
 
-def list_events(self) -> List[Event]:
+    def list_events(self) -> List[Event]:
         """Renvoie tous les événements du Daily Log."""
         return [
             entry
@@ -91,7 +90,7 @@ def list_events(self) -> List[Event]:
             if isinstance(entry, Event)
         ]
 
-def list_notes(self) -> List[Note]:
+    def list_notes(self) -> List[Note]:
         """Renvoie toutes les notes du Daily Log."""
         return [
             entry
@@ -99,7 +98,7 @@ def list_notes(self) -> List[Note]:
             if isinstance(entry, Note)
         ]
 
-def render(self) -> str:
+    def render(self) -> str:
         """Affiche le Daily Log avec les symboles du rapid logging."""
         header = f"=== Daily Log : {self._log_date.isoformat()} ==="
         if not self._entries:
@@ -109,10 +108,10 @@ def render(self) -> str:
             lines.append(entry.format_line())
         return "\n".join(lines)
 
-def __len__(self) -> int:
+    def __len__(self) -> int:
         """Renvoie le nombre d'entrées dans le Daily Log."""
         return len(self._entries)
 
-def __str__(self) -> str:
+    def __str__(self) -> str:
         """Retourne la représentation textuelle du Daily Log."""
         return self.render()
