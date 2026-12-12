@@ -13,6 +13,7 @@ from main.exceptions import (
     InvalidEntryTypeError,
 )
 
+
 def test_daily_log_init_and_invalid_date():
     """Vérifie l'initialisation d'un DailyLog et le rejet des dates."""
     day = date(2026, 12, 12)
@@ -25,6 +26,7 @@ def test_daily_log_init_and_invalid_date():
         DailyLog("2026-12-12")
     with pytest.raises(InvalidDateError):
         DailyLog(datetime(2026, 12, 12, 10, 0))
+
 
 def test_daily_log_add_get_remove_and_errors():
     """Vérifie l'ajout, la récupération, la suppression et les erreurs."""
@@ -52,6 +54,7 @@ def test_daily_log_add_get_remove_and_errors():
     assert len(daily) == 0
     with pytest.raises(EntryNotFoundError):
         daily.remove_entry(entry_id)
+
 
 def test_daily_log_filters_and_render():
     """Vérifie les filtres par type et l'affichage rapid logging."""
