@@ -98,3 +98,21 @@ def list_notes(self) -> List[Note]:
             for entry in self._entries.values()
             if isinstance(entry, Note)
         ]
+
+def render(self) -> str:
+        """Affiche le Daily Log avec les symboles du rapid logging."""
+        header = f"=== Daily Log : {self._log_date.isoformat()} ==="
+        if not self._entries:
+            return f"{header}\n(Aucune entrée)"
+        lines = [header]
+        for entry in self._entries.values():
+            lines.append(entry.format_line())
+        return "\n".join(lines)
+
+def __len__(self) -> int:
+        """Renvoie le nombre d'entrées dans le Daily Log."""
+        return len(self._entries)
+
+def __str__(self) -> str:
+        """Retourne la représentation textuelle du Daily Log."""
+        return self.render()
