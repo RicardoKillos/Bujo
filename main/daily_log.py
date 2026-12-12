@@ -82,3 +82,19 @@ def list_pending_tasks(self) -> List[Task]:
             for task in self.list_tasks()
             if task.status == TaskStatus.TODO
         ]
+
+def list_events(self) -> List[Event]:
+        """Renvoie tous les événements du Daily Log."""
+        return [
+            entry
+            for entry in self._entries.values()
+            if isinstance(entry, Event)
+        ]
+
+def list_notes(self) -> List[Note]:
+        """Renvoie toutes les notes du Daily Log."""
+        return [
+            entry
+            for entry in self._entries.values()
+            if isinstance(entry, Note)
+        ]
