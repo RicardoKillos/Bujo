@@ -4,11 +4,12 @@ from datetime import date, datetime, time
 
 import pytest
 
-from main.entries import Event, Note, Task, TaskStatus
+from main.entries import Signifier, Event, Note, Task, TaskStatus
 from main.exceptions import (
     EmptyNameError,
     InvalidDateError,
     InvalidTaskTransitionError,
+    InvalidSignifierError,
 )
 
 
