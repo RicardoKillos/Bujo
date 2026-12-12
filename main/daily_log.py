@@ -11,6 +11,7 @@ from .exceptions import (
     InvalidEntryTypeError,
 )
 
+
 class DailyLog:
     """Journal quotidien regroupant les entrées d'une journée précise."""
 
@@ -22,3 +23,25 @@ class DailyLog:
             raise InvalidDateError("La date du Daily Log est invalide.")
         self._log_date: date = log_date
         self._entries: Dict[str, Entry] = {}
+
+    @property
+    def log_date(self) -> date:
+        """Date associée à ce Daily Log."""
+        return self._log_date
+
+    def add_entry(self, entry: Entry) -> str:
+        """Ajoute une entrée au Daily Log et retourne son identifiant."""
+        if not isinstance(entry, Entry):
+            raise InvalidEntryTypeError(
+                "L'objet ajouté doit être une entrée du Bullet Journal."
+            )
+        if entry.log_date != self._log_date:
+            raise InvalidDateError(
+                "La date de l'entrée ne correspond pas au Daily Log."
+            )
+        if entry.id in self._entries:
+            raise EntryAlreadyExistsError(
+                f"Une entrée avec l'identifiant {entry.id} existe déjà."
+            )
+        self._entries[entry.id] = entry
+        return entry.id
