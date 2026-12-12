@@ -144,3 +144,41 @@ def test_note_creation_and_str():
     rendered = str(note)
     assert "– Idée" in rendered
     assert "Ajouter un export JSON" in rendered
+
+
+def test_entry_signifiers_and_format_line():
+    """Vérifie la gestion des signifiants priorité et idée."""
+    log_day = date(2026, 12, 12)
+    task = Task("Rendre le projet", "Dépôt GitHub", log_day, Signifier.PRIORITY)
+    assert task.signifier == Signifier.PRIORITY
+    assert task.format_line() == "* • Rendre le projet"
+    assert "* • Rendre le projet" in str(task)
+
+    note = Note("Architecture", "Ajouter logging", log_day)
+    assert note.signifier is None
+    note.signifier = Signifier.IDEA
+    assert note.format_line() == "! – Architecture"
+
+    note.signifier = None
+    assert note.format_line() == "– Architecture"
+
+    event = Event(
+        "Soutenance",
+        "",
+        log_day,
+        date(2026, 12, 16),
+        time(10, 0),
+        Signifier.PRIORITY,
+    )
+    assert event.format_line() == "* ○ Soutenance (2026-12-16 à 10:00)"
+
+
+def test_invalid_signifier_raises():
+    """Vérifie qu'un signifiant invalide lève InvalidSignifierError."""
+    log_day = date(2026, 12, 12)
+    with pytest.raises(InvalidSignifierError):
+        Task("Tâche", "", log_day, signifier="*")
+
+    note = Note("Note", "", log_day)
+    with pytest.raises(InvalidSignifierError):
+        note.signifier = "!"
