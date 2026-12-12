@@ -57,3 +57,8 @@ def get_entry(self, entry_id: str) -> Entry:
             raise EntryNotFoundError(
                 f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
             ) from None
+
+def remove_entry(self, entry_id: str) -> None:
+        """Supprime une entrée du Daily Log par son identifiant."""
+        entry = self.get_entry(entry_id)
+        del self._entries[entry.id]
