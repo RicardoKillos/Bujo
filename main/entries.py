@@ -9,6 +9,7 @@ from uuid import uuid4
 from .exceptions import (
     EmptyNameError,
     InvalidDateError,
+    InvalidSignifierError,
     InvalidTaskTransitionError,
 )
 
@@ -23,22 +24,36 @@ class TaskStatus(Enum):
     CANCELLED = "Abandonnée"
 
 
+class Signifier(Enum):
+    """Signifiant optionnel enrichissant une entrée du Bullet Journal."""
+
+    PRIORITY = "*"
+    IDEA = "!"
+
+
 class Entry(ABC):
     """Classe abstraite de base pour toutes les entrées du journal."""
 
     def __init__(
-        self, name: str, description: str, log_date: date
+        self,
+        name: str,
+        description: str,
+        log_date: date,
+        signifier: Optional[Signifier] = None,
     ) -> None:
         """Initialise une entrée du journal."""
         if not name or not name.strip():
             raise EmptyNameError("Le nom est obligatoire !")
         if not isinstance(log_date, date) or isinstance(log_date, datetime):
             raise InvalidDateError("La date du journal est invalide.")
+        if signifier is not None and not isinstance(signifier, Signifier):
+            raise InvalidSignifierError("Le signifiant fourni est invalide.")
         self._id: str = str(uuid4())
         self._name: str = name.strip()
         self._description: str = description
         self._creation_date: datetime = datetime.now()
         self._log_date: date = log_date
+        self._signifier: Optional[Signifier] = signifier
 
     @property
     def id(self) -> str:
@@ -65,13 +80,35 @@ class Entry(ABC):
         """Jour du log auquel appartient l'entrée."""
         return self._log_date
 
+    @property
+    def signifier(self) -> Optional[Signifier]:
+        """Signifiant optionnel associé à l'entrée."""
+        return self._signifier
+
+    @signifier.setter
+    def signifier(self, value: Optional[Signifier]) -> None:
+        """Modifie ou retire le signifiant de l'entrée."""
+        if value is not None and not isinstance(value, Signifier):
+            raise InvalidSignifierError("Le signifiant fourni est invalide.")
+        self._signifier = value
+
     @abstractmethod
     def symbol(self) -> str:
         """Symbole de rapid logging de l'entrée."""
 
+    def prefix(self) -> str:
+        """Retourne le préfixe de rapid logging (signifiant et symbole)."""
+        if self._signifier is not None:
+            return f"{self._signifier.value} {self.symbol()}"
+        return self.symbol()
+
+    def format_line(self) -> str:
+        """Retourne une ligne formatée pour l'affichage dans un log."""
+        return f"{self.prefix()} {self._name}"
+
     def __str__(self) -> str:
         """Retourne la représentation textuelle de l'entrée."""
-        return f"{self.symbol()} {self._name}"
+        return self.format_line()
 
 
 class Task(Entry):
@@ -86,10 +123,14 @@ class Task(Entry):
     }
 
     def __init__(
-        self, name: str, description: str, log_date: date
+        self,
+        name: str,
+        description: str,
+        log_date: date,
+        signifier: Optional[Signifier] = None,
     ) -> None:
         """Initialise une tâche à l'état à faire."""
-        super().__init__(name, description, log_date)
+        super().__init__(name, description, log_date, signifier)
         self._status: TaskStatus = TaskStatus.TODO
 
     @property
@@ -140,7 +181,7 @@ class Task(Entry):
     def __str__(self) -> str:
         """Retourne la représentation détaillée de la tâche."""
         return (
-            f"{self.symbol()} {self.name}\n"
+            f"{self.prefix()} {self.name}\n"
             f"  Description : {self.description}\n"
             f"  Statut : {self.status.value}"
         )
@@ -156,9 +197,10 @@ class Event(Entry):
         log_date: date,
         event_date: date,
         event_time: Optional[time] = None,
+        signifier: Optional[Signifier] = None,
     ) -> None:
         """Initialise un événement avec sa date et son heure optionnelle."""
-        super().__init__(name, description, log_date)
+        super().__init__(name, description, log_date, signifier)
         if isinstance(event_date, datetime) or not isinstance(
             event_date, date
         ):
@@ -183,13 +225,20 @@ class Event(Entry):
         """Retourne le symbole de rapid logging d'un événement."""
         return "○"
 
+    def format_line(self) -> str:
+        """Retourne une ligne formatée incluant la date de l'événement."""
+        when = str(self._event_date)
+        if self._event_time is not None:
+            when = f"{when} à {self._event_time.strftime('%H:%M')}"
+        return f"{self.prefix()} {self.name} ({when})"
+
     def __str__(self) -> str:
         """Retourne la représentation détaillée de l'événement."""
         when = str(self._event_date)
         if self._event_time is not None:
             when = f"{when} à {self._event_time.strftime('%H:%M')}"
         return (
-            f"{self.symbol()} {self.name}\n"
+            f"{self.prefix()} {self.name}\n"
             f"  Description : {self.description}\n"
             f"  Date : {when}"
         )
@@ -205,6 +254,6 @@ class Note(Entry):
     def __str__(self) -> str:
         """Retourne la représentation détaillée de la note."""
         return (
-            f"{self.symbol()} {self.name}\n"
+            f"{self.prefix()} {self.name}\n"
             f"  Description : {self.description}"
         )
