@@ -28,3 +28,18 @@ def test_monthly_log_init_and_invalid_params():
         MonthlyLog(2026, 13)
     with pytest.raises(InvalidDateError):
         MonthlyLog(2026, False)
+
+def test_monthly_log_entries_and_daily_organization():
+    """Vérifie l'organisation en DailyLogs, le calendrier et les filtres."""
+    monthly = MonthlyLog(2026, 12)
+    d1 = date(2026, 12, 5)
+    d2 = date(2026, 12, 16)
+
+    t1 = Task("Préparer démo", "", d2, Signifier.PRIORITY)
+    t2 = Task("Lire sujet", "", d1)
+    t2.mark_as_completed()
+    event = Event("Soutenance", "", d2, d2)
+    note = Note("Astuce", "", d1, Signifier.IDEA)
+
+    for entry in (d1, d2, event, note):
+        monthly.add_entry(entry)
