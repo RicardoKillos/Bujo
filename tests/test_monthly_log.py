@@ -63,3 +63,32 @@ def test_monthly_log_entries_and_daily_organization():
     assert "=== Monthly Log : 2026-12 ===" in rendered
     assert "Calendrier :" in rendered
     assert "Tâches du mois :" in rendered
+
+def test_monthly_log_get_remove_and_errors():
+    """Vérifie la recherche, la suppression et les cas d'erreur."""
+    monthly = MonthlyLog(2026, 12)
+    day = date(2026, 12, 10)
+    note = Note("Mémo", "", day)
+    note_id = monthly.add_entry(note)
+
+    assert monthly.get_entry(note_id) is note
+    monthly.remove_entry(note_id)
+    assert len(monthly) == 0
+    assert monthly.list_daily_logs() == []
+
+    with pytest.raises(InvalidEntryTypeError):
+        monthly.add_entry("invalide")
+    with pytest.raises(InvalidDateError):
+        monthly.add_entry(Task("Hors mois", "", date(2027, 1, 1)))
+    with pytest.raises(InvalidDateError):
+        monthly.get_daily_log(date(2027, 1, 1))
+    with pytest.raises(InvalidDateError):
+        monthly.get_daily_log(datetime(2026, 12, 10, 9, 0))
+    with pytest.raises(EntryNotFoundError):
+        monthly.get_entry("")
+    with pytest.raises(EntryNotFoundError):
+        monthly.get_entry("inconnu")
+    with pytest.raises(EntryNotFoundError):
+        monthly.remove_entry("")
+    with pytest.raises(EntryNotFoundError):
+        monthly.remove_entry("inconnu")
