@@ -43,3 +43,18 @@ def test_monthly_log_entries_and_daily_organization():
 
     for entry in (t1, t2, event, note):
         monthly.add_entry(entry)
+
+    for entry in (t1, t2, event, note):
+        monthly.add_entry(entry)
+
+    assert len(monthly) == 4
+    assert [dl.log_date for dl in monthly.list_daily_logs()] == [d1, d2]
+    assert len(monthly.get_daily_log(d1)) == 2
+    assert len(monthly.get_daily_log(date(2026, 12, 20))) == 0
+
+    cal = monthly.calendar_entries()
+    assert list(cal.keys()) == [d1, d2]
+    assert monthly.list_tasks() == [t2, t1]
+    assert monthly.list_pending_tasks() == [t1]
+    assert monthly.list_events() == [event]
+    assert monthly.list_notes() == [note]
