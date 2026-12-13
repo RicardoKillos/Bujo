@@ -28,5 +28,6 @@ class InvalidEntryTypeError(BujoError):
 class EntryAlreadyExistsError(BujoError):
     """Levée lorsqu'une entrée avec le même identifiant existe déjà."""
 
+
 class InvalidSignifierError(BujoError):
     """Levée lorsqu'un signifiant fourni est invalide."""
