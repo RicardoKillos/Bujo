@@ -87,7 +87,7 @@ class Entry(ABC):
 
     @signifier.setter
     def signifier(self, value: Optional[Signifier]) -> None:
-        """Modifie ou retire le signifiant de l'entrée."""
+        """Change ou retire le signifiant de l'entrée."""
         if value is not None and not isinstance(value, Signifier):
             raise InvalidSignifierError("Le signifiant fourni est invalide.")
         self._signifier = value
