@@ -84,13 +84,13 @@ class MonthlyLog:
     def get_entry(self, entry_id: str) -> Entry:
         """Recherche une entrée dans le mois à partir de son identifiant."""
         if not isinstance(entry_id, str) or not entry_id:
-            raise entrynotfounderror("L'identifiant fourni est invalide.")
+            raise EntryNotFoundError("L'identifiant fourni est invalide.")
         for daily_log in self._daily_logs.values():
             try:
                 return daily_log.get_entry(entry_id)
-            except entrynotfounderror:
+            except EntryNotFoundError:
                 continue
-        raise entrynotfounderror(
+        raise EntryNotFoundError(
             f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
         )
 
