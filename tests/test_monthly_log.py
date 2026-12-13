@@ -41,5 +41,5 @@ def test_monthly_log_entries_and_daily_organization():
     event = Event("Soutenance", "", d2, d2)
     note = Note("Astuce", "", d1, Signifier.IDEA)
 
-    for entry in (d1, d2, event, note):
+    for entry in (t1, t2, event, note):
         monthly.add_entry(entry)
