@@ -58,3 +58,8 @@ def test_monthly_log_entries_and_daily_organization():
     assert monthly.list_pending_tasks() == [t1]
     assert monthly.list_events() == [event]
     assert monthly.list_notes() == [note]
+
+    rendered = str(monthly)
+    assert "=== Monthly Log : 2026-12 ===" in rendered
+    assert "Calendrier :" in rendered
+    assert "Tâches du mois :" in rendered
