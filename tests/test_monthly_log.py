@@ -12,6 +12,7 @@ from main.exceptions import (
 )
 from main.monthly_log import MonthlyLog
 
+
 def test_monthly_log_init_and_invalid_params():
     """Vérifie l'initialisation d'un MonthlyLog et les validations."""
     monthly = MonthlyLog(2026, 12)
@@ -29,6 +30,7 @@ def test_monthly_log_init_and_invalid_params():
     with pytest.raises(InvalidDateError):
         MonthlyLog(2026, False)
 
+
 def test_monthly_log_entries_and_daily_organization():
     """Vérifie l'organisation en DailyLogs, le calendrier et les filtres."""
     monthly = MonthlyLog(2026, 12)
@@ -40,9 +42,6 @@ def test_monthly_log_entries_and_daily_organization():
     t2.mark_as_completed()
     event = Event("Soutenance", "", d2, d2)
     note = Note("Astuce", "", d1, Signifier.IDEA)
-
-    for entry in (t1, t2, event, note):
-        monthly.add_entry(entry)
 
     for entry in (t1, t2, event, note):
         monthly.add_entry(entry)
@@ -63,6 +62,7 @@ def test_monthly_log_entries_and_daily_organization():
     assert "=== Monthly Log : 2026-12 ===" in rendered
     assert "Calendrier :" in rendered
     assert "Tâches du mois :" in rendered
+
 
 def test_monthly_log_get_remove_and_errors():
     """Vérifie la recherche, la suppression et les cas d'erreur."""
