@@ -149,7 +149,9 @@ def test_note_creation_and_str():
 def test_entry_signifiers_and_format_line():
     """Vérifie la gestion des signifiants priorité et idée."""
     log_day = date(2026, 12, 12)
-    task = Task("Rendre le projet", "Dépôt GitHub", log_day, Signifier.PRIORITY)
+    task = Task(
+        "Rendre le projet", "Dépôt GitHub", log_day, Signifier.PRIORITY
+    )
     assert task.signifier == Signifier.PRIORITY
     assert task.format_line() == "* • Rendre le projet"
     assert "* • Rendre le projet" in str(task)
