@@ -95,18 +95,24 @@ class Journal:
             return daily_log
         
     def add_entry(self, entry: Entry) -> str:
-        """Ajoute une entrée au journal et retourne son identifiant."""
-        if not isinstance(entry, Entry):
-            raise InvalidEntryTypeError(
-                "L'objet ajouté doit être une entrée du Bullet Journal."
-            )
+        """Ajoute une entrée au journal."""
 
-        if entry.id in self._entries:
-            raise EntryAlreadyExistsError(
-                f"Une entrée avec l'identifiant {entry.id} existe déjà."
-            )
-        self._entries[entry.id] = entry
-        return entry.id
+        if not isinstance(entry, Entry):
+            raise InvalidEntryTypeError("L'objet doit être une entrée valide.")
+
+        daily_log = self.get_daily_log(
+            entry.log_date,
+            create=True,
+        )
+        
+        try:
+            self.get_entry(entry.id)
+        except EntryNotFoundError:
+            pass
+        else:
+            raise EntryAlreadyExistsError("Cette entrée existe déjà dans le journal.")
+
+        return daily_log.add_entry(entry)
 
     def get_entry(self, entry_id: str) -> Entry:
         """Récupère une entrée à partir de son identifiant."""
