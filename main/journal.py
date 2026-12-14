@@ -119,17 +119,23 @@ class Journal:
         if not isinstance(entry_id, str) or not entry_id:
             raise EntryNotFoundError("L'identifiant fourni est invalide.")
 
-        try:
-            return self._entries[entry_id]
-        except KeyError:
-            raise EntryNotFoundError(
-                f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
-            ) from None
+        for monthly_log in self._monthly_logs.values():
+            for daily_log in monthly_log.list_daily_logs():
+                try:
+                    return daily_log.get_entry(entry_id)
+                except EntryNotFoundError:
+                    continue
+
+        raise EntryNotFoundError(
+            f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
+        )
 
     def remove_entry(self, entry_id: str) -> None:
         """Supprime une entrée du journal à partir de son identifiant."""
         entry = self.get_entry(entry_id)
-        del self._entries[entry.id]
+        daily_log = self.get_daily_log(entry.log_date)
+
+        daily_log.remove_entry(entry_id)
 
     def complete_task(self, entry_id: str) -> None:
         """Marque une tâche du journal comme terminée."""
