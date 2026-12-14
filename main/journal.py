@@ -192,13 +192,27 @@ class Journal:
             old_daily_log.add_entry(entry)
             raise
 
-    def schedule_task(self, entry_id: str) -> None:
-        """Planifie une tâche du journal."""
+    def schedule_task(
+        self,
+        entry_id: str,
+        new_date: Optional[date] = None,
+    ) -> None:
+        """Planifie une tâche."""
+
         entry = self.get_entry(entry_id)
+
         if not isinstance(entry, Task):
-            raise InvalidEntryTypeError(
-                "Seule une tâche peut être planifiée."
-            )
+            raise InvalidEntryTypeError("Seule une tâche peut être planifiée.")
+
+        if new_date is not None:
+            self._validate_date(new_date)
+
+            if entry.log_date != new_date:
+                raise InvalidDateError(
+                    "La planification vers une autre date "
+                    "doit passer par migrate_task()."
+                )
+
         entry.mark_as_scheduled()
 
     def cancel_task(self, entry_id: str) -> None:
