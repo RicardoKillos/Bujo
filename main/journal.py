@@ -268,4 +268,4 @@ class Journal:
 
     def __len__(self) -> int:
         """Renvoie le nombre total d'entrées du journal."""
-        return len(self._entries)
+        len(self.list_entries())
