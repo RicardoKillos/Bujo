@@ -249,23 +249,26 @@ class Journal:
             for task in self.list_tasks()
             if task.status == TaskStatus.TODO
         ]
+        
+    def list_monthly_logs(self) -> List[MonthlyLog]:
+        """Retourne tous les journaux mensuels."""
 
-    def list_events(self) -> List[Event]:
-        """Renvoie tous les événements du journal."""
-        return [
-            entry
-            for entry in self._entries.values()
-            if isinstance(entry, Event)
-        ]
-
-    def list_notes(self) -> List[Note]:
-        """Renvoie toutes les notes du journal."""
-        return [
-            entry
-            for entry in self._entries.values()
-            if isinstance(entry, Note)
-        ]
+        return [self._monthly_logs[key] for key in sorted(self._monthly_logs)]
 
     def __len__(self) -> int:
         """Renvoie le nombre total d'entrées du journal."""
         len(self.list_entries())
+
+    def __str__(self) -> str:
+        """Retourne une représentation du journal."""
+
+        if not self._monthly_logs:
+            return "=== Bullet Journal ===\n(Aucun journal)"
+
+        lines = ["=== Bullet Journal ==="]
+
+        for monthly_log in self.list_monthly_logs():
+            lines.append("")
+            lines.append(monthly_log.render())
+
+        return "\n".join(lines)
