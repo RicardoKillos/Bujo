@@ -80,6 +80,13 @@ class Entry(ABC):
         """Jour du log auquel appartient l'entrée."""
         return self._log_date
 
+    def move_to_log(self, new_date: date) -> None:
+        """Déplace une entrée vers une autre date de journal."""
+        if not isinstance(new_date, date) or isinstance(new_date, datetime):
+            raise InvalidDateError("La nouvelle date est invalide.")
+
+        self._log_date = new_date
+
     @property
     def signifier(self) -> Optional[Signifier]:
         """Signifiant optionnel associé à l'entrée."""
