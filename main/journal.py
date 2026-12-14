@@ -146,15 +146,51 @@ class Journal:
                 "ce n'est pas une tâche."
             )
         entry.mark_as_completed()
+        
+        def migrate_task(
+        self,
+        entry_id: str,
+        new_date: date,
+    ) -> None:
+        """Migre une tâche vers un autre jour."""
 
-    def migrate_task(self, entry_id: str) -> None:
-        """Migre une tâche du journal."""
+        self._validate_date(new_date)
+
         entry = self.get_entry(entry_id)
+
         if not isinstance(entry, Task):
-            raise InvalidEntryTypeError(
-                "Seule une tâche peut être migrée."
-            )
-        entry.mark_as_migrated()
+            raise InvalidEntryTypeError("Seule une tâche peut être migrée.")
+
+        if entry.status not in (
+            TaskStatus.TODO,
+            TaskStatus.SCHEDULED,
+            TaskStatus.MIGRATED,
+        ):
+            raise InvalidEntryTypeError("Cette tâche ne peut pas être migrée.")
+
+        old_date = entry.log_date
+
+        if old_date == new_date:
+            raise InvalidDateError("La tâche est déjà dans ce journal quotidien.")
+
+        old_daily_log = self.get_daily_log(old_date)
+        new_daily_log = self.get_daily_log(
+            new_date,
+            create=True,
+        )
+
+        old_daily_log.remove_entry(entry_id)
+
+        try:
+            entry.move_to_log(new_date)
+            entry.mark_as_migrated()
+
+            new_daily_log.add_entry(entry)
+
+        except Exception:
+            entry.move_to_log(old_date)
+            old_daily_log.add_entry(entry)
+            raise
 
     def schedule_task(self, entry_id: str) -> None:
         """Planifie une tâche du journal."""
