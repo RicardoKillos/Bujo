@@ -225,14 +225,20 @@ class Journal:
         entry.mark_as_cancelled()
 
     def list_entries(self) -> List[Entry]:
-        """Renvoie toutes les entrées du journal."""
-        return list(self._entries.values())
+        """Retourne toutes les entrées du journal."""
+
+        entries = []
+
+        for monthly_log in self._monthly_logs.values():
+            entries.extend(monthly_log.list_entries())
+
+        return entries
 
     def list_tasks(self) -> List[Task]:
         """Renvoie toutes les tâches du journal."""
         return [
             entry
-            for entry in self._entries.values()
+            for entry in self.list_entries()
             if isinstance(entry, Task)
         ]
 
