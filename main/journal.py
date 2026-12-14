@@ -1,12 +1,13 @@
 """Gestion du journal contenant les entrées du Bullet Journal."""
 
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from .entries import Entry, Event, Note, Task, TaskStatus
 from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
     InvalidEntryTypeError,
+    InvalidDateError,
 )
 
 
@@ -15,7 +16,16 @@ class Journal:
 
     def __init__(self) -> None:
         """Initialise un journal vide."""
-        self._entries: Dict[str, Entry] = {}
+        self._monthly_logs: Dict[tuple, MonthlyLog] = {}
+
+    def _validate_date(self, log_date: date) -> None:
+        """Vérifie qu'une date est valide."""
+
+        if (
+            not isinstance(log_date, date)
+            or isinstance(log_date, datetime)
+        ):
+            raise InvalidDateError("La date fournie est invalide.")
 
     def add_entry(self, entry: Entry) -> str:
         """Ajoute une entrée au journal et retourne son identifiant."""
