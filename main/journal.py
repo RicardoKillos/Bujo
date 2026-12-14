@@ -48,6 +48,52 @@ class Journal:
 
         self._monthly_logs[key] = monthly_log
         
+    def get_monthly_log(
+        self,
+        year: int,
+        month: int,
+        create: bool = False,
+    ) -> MonthlyLog:
+        """Récupère un journal mensuel."""
+
+        key = (year, month)
+
+        if key not in self._monthly_logs:
+            if not create:
+                raise EntryNotFoundError("Aucun journal mensuel trouvé.")
+
+            monthly_log = MonthlyLog(year, month)
+            self._monthly_logs[key] = monthly_log
+
+        return self._monthly_logs[key]
+
+    def get_daily_log(
+        self,
+        log_date: date,
+        create: bool = False,
+    ) -> DailyLog:
+        """Récupère un journal quotidien."""
+
+        self._validate_date(log_date)
+
+        monthly_log = self.get_monthly_log(
+            log_date.year,
+            log_date.month,
+            create=create,
+        )
+
+        try:
+            return monthly_log.get_daily_log(log_date)
+
+        except EntryNotFoundError:
+            if not create:
+                raise
+
+            daily_log = DailyLog(log_date)
+            monthly_log.add_daily_log(daily_log)
+
+            return daily_log
+        
     def add_entry(self, entry: Entry) -> str:
         """Ajoute une entrée au journal et retourne son identifiant."""
         if not isinstance(entry, Entry):
