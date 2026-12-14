@@ -2,12 +2,16 @@
 
 from typing import Dict, List, Optional
 
-from .entries import Entry, Event, Note, Task, TaskStatus
+from typing import Dict, List, Optional
+
+from .daily_log import DailyLog
+from .monthly_log import MonthlyLog
+from .entries import Entry, Task, TaskStatus
 from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
-    InvalidEntryTypeError,
     InvalidDateError,
+    InvalidEntryTypeError,
 )
 
 
@@ -26,7 +30,24 @@ class Journal:
             or isinstance(log_date, datetime)
         ):
             raise InvalidDateError("La date fournie est invalide.")
+            
+    def add_monthly_log(self, monthly_log: MonthlyLog) -> None:
+        """Ajoute un journal mensuel."""
 
+        if not isinstance(monthly_log, MonthlyLog):
+            raise InvalidEntryTypeError(
+                "Un objet MonthlyLog est nécessaire."
+            )
+
+        key = (monthly_log.year, monthly_log.month)
+
+        if key in self._monthly_logs:
+            raise EntryAlreadyExistsError(
+                "Ce journal mensuel existe déjà."
+            )
+
+        self._monthly_logs[key] = monthly_log
+        
     def add_entry(self, entry: Entry) -> str:
         """Ajoute une entrée au journal et retourne son identifiant."""
         if not isinstance(entry, Entry):
