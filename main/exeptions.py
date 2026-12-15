@@ -1,3 +1,5 @@
+"""Alias de compatibilité vers le module exceptions."""
+
 from .exceptions import (
     BujoError,
     EmptyNameError,
