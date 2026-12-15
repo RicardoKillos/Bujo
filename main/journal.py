@@ -384,3 +384,7 @@ class Journal:
         collection = self.get_collection(collection_id)
 
         return collection.remove_entry(entry_id)
+
+    def __len__(self) -> int:
+        """Retourne le nombre total d'entrées."""
+        return len(self.list_entries())
