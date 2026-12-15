@@ -6,12 +6,10 @@ from enum import Enum
 from typing import Optional
 from uuid import uuid4
 
-from .exceptions import (
-    EmptyNameError,
-    InvalidDateError,
-    InvalidSignifierError,
-    InvalidTaskTransitionError,
-)
+from .exeptions import EmptyNameError
+from .exeptions import InvalidTaskTransitionError
+from .exeptions import InvalidDateError
+from .exeptions import InvalidSignifierError
 
 
 class TaskStatus(Enum):
@@ -47,7 +45,9 @@ class Entry(ABC):
         if not isinstance(log_date, date) or isinstance(log_date, datetime):
             raise InvalidDateError("La date du journal est invalide.")
         if signifier is not None and not isinstance(signifier, Signifier):
-            raise InvalidSignifierError("Le signifiant fourni est invalide.")
+            raise InvalidSignifierError(
+                "Le signifiant doit être un membre de l'énumération Signifier."
+            )
         self._id: str = str(uuid4())
         self._name: str = name.strip()
         self._description: str = description
@@ -89,14 +89,16 @@ class Entry(ABC):
 
     @property
     def signifier(self) -> Optional[Signifier]:
-        """Signifiant optionnel associé à l'entrée."""
+        """Signifiant optionnel de l'entrée."""
         return self._signifier
 
     @signifier.setter
     def signifier(self, value: Optional[Signifier]) -> None:
-        """Change ou retire le signifiant de l'entrée."""
+        """Définit le signifiant de l'entrée."""
         if value is not None and not isinstance(value, Signifier):
-            raise InvalidSignifierError("Le signifiant fourni est invalide.")
+            raise InvalidSignifierError(
+                "Le signifiant doit être un membre de l'énumération Signifier."
+            )
         self._signifier = value
 
     @abstractmethod
@@ -115,7 +117,7 @@ class Entry(ABC):
 
     def __str__(self) -> str:
         """Retourne la représentation textuelle de l'entrée."""
-        return self.format_line()
+        return f"{self.symbol()} {self._name}"
 
 
 class Task(Entry):
@@ -175,7 +177,7 @@ class Task(Entry):
 
     def mark_as_cancelled(self) -> None:
         """Annule la tâche."""
-        if self._status != TaskStatus.TODO:
+        if self._status == TaskStatus.DONE or self._status == TaskStatus.CANCELLED:
             raise InvalidTaskTransitionError(
                 "Seule une tâche à faire peut être annulée."
             )
@@ -188,7 +190,7 @@ class Task(Entry):
     def __str__(self) -> str:
         """Retourne la représentation détaillée de la tâche."""
         return (
-            f"{self.prefix()} {self.name}\n"
+            f"{self.symbol()} {self.name}\n"
             f"  Description : {self.description}\n"
             f"  Statut : {self.status.value}"
         )
@@ -208,9 +210,7 @@ class Event(Entry):
     ) -> None:
         """Initialise un événement avec sa date et son heure optionnelle."""
         super().__init__(name, description, log_date, signifier)
-        if isinstance(event_date, datetime) or not isinstance(
-            event_date, date
-        ):
+        if isinstance(event_date, datetime) or not isinstance(event_date, date):
             raise InvalidDateError("La date de l'événement est invalide.")
 
         if event_time is not None and not isinstance(event_time, time):
@@ -260,7 +260,4 @@ class Note(Entry):
 
     def __str__(self) -> str:
         """Retourne la représentation détaillée de la note."""
-        return (
-            f"{self.prefix()} {self.name}\n"
-            f"  Description : {self.description}"
-        )
+        return f"{self.prefix()} {self.name}\n" f"  Description : {self.description}"
