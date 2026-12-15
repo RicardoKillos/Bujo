@@ -89,6 +89,14 @@ class FutureLog:
             for entry in entries
         )
 
+
+    def list_entries(self) -> List[Entry]:
+            """Retourne toutes les entrées planifiées par ordre de mois."""
+            result: List[Entry] = []
+            for month_key in sorted(self._entries.keys()):
+                result.extend(self._entries[month_key])
+            return result
+
     def get_entries_by_month(self, year: int, month: int) -> List[Entry]:
         """Retourne les entrées prévues pour un mois précis."""
 
