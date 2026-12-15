@@ -1,19 +1,21 @@
 """Gestion centrale du Bullet Journal."""
 
 from datetime import date, datetime
-from typing import Dict, List, Optional
-from .index import Index
-from .future_log import FutureLog
+from typing import Dict, List, Optional, Tuple
+
 from .collections import Collection, CollectionManager
 from .daily_log import DailyLog
-from .monthly_log import MonthlyLog
-from .entries import Entry, Task, TaskStatus
-from .exeptions import (
+from .entries import Entry, Event, Note, Task, TaskStatus
+from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
     InvalidDateError,
     InvalidEntryTypeError,
+    InvalidTaskTransitionError,
 )
+from .future_log import FutureLog
+from .index import Index
+from .monthly_log import MonthlyLog
 
 
 class Journal:
