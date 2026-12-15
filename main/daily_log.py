@@ -4,7 +4,7 @@ from datetime import date, datetime
 from typing import Dict, List
 
 from .entries import Entry, Event, Note, Task, TaskStatus
-from .exceptions import (
+from .exeptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
     InvalidDateError,
@@ -17,9 +17,7 @@ class DailyLog:
 
     def __init__(self, log_date: date) -> None:
         """Initialise un Daily Log pour une date donnée."""
-        if isinstance(log_date, datetime) or not isinstance(
-            log_date, date
-        ):
+        if isinstance(log_date, datetime) or not isinstance(log_date, date):
             raise InvalidDateError("La date du Daily Log est invalide.")
         self._log_date: date = log_date
         self._entries: Dict[str, Entry] = {}
@@ -68,35 +66,19 @@ class DailyLog:
 
     def list_tasks(self) -> List[Task]:
         """Renvoie toutes les tâches du Daily Log."""
-        return [
-            entry
-            for entry in self._entries.values()
-            if isinstance(entry, Task)
-        ]
+        return [entry for entry in self._entries.values() if isinstance(entry, Task)]
 
     def list_pending_tasks(self) -> List[Task]:
         """Renvoie les tâches encore à faire du Daily Log."""
-        return [
-            task
-            for task in self.list_tasks()
-            if task.status == TaskStatus.TODO
-        ]
+        return [task for task in self.list_tasks() if task.status == TaskStatus.TODO]
 
     def list_events(self) -> List[Event]:
         """Renvoie tous les événements du Daily Log."""
-        return [
-            entry
-            for entry in self._entries.values()
-            if isinstance(entry, Event)
-        ]
+        return [entry for entry in self._entries.values() if isinstance(entry, Event)]
 
     def list_notes(self) -> List[Note]:
         """Renvoie toutes les notes du Daily Log."""
-        return [
-            entry
-            for entry in self._entries.values()
-            if isinstance(entry, Note)
-        ]
+        return [entry for entry in self._entries.values() if isinstance(entry, Note)]
 
     def render(self) -> str:
         """Affiche le Daily Log avec les symboles du rapid logging."""
