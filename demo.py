@@ -1,4 +1,4 @@
-rom datetime import date
+from datetime import date
 
 from main.entries import Task, Event, Note
 from main.journal import Journal
