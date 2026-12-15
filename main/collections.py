@@ -83,3 +83,13 @@ class Collection:
             raise EntryNotFoundError(
                 f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
             ) from None
+
+    def remove_entry(self, entry_id: str) -> Entry:
+        """Retire une entrée de la collection."""
+        entry = self.get_entry(entry_id)
+        del self._entries[entry.id]
+        return entry
+
+    def __len__(self) -> int:
+        """Retourne le nombre d'entrées de la collection."""
+        return len(self._entries)
