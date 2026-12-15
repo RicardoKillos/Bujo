@@ -1,3 +1,5 @@
+"""Gestion du Future Log pour les entrées des mois à venir."""
+
 from datetime import date
 from typing import Dict, List, Tuple
 
