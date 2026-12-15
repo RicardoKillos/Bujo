@@ -112,3 +112,7 @@ class FutureLog:
             raise InvalidDateError("L'année ou le mois est invalide.") from error
 
         return list(self._entries.get((year, month), []))
+
+    def __len__(self) -> int:
+        """Retourne le nombre total d'entrées du Future Log."""
+        return sum(len(entries) for entries in self._entries.values())
