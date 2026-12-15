@@ -17,6 +17,7 @@ class JSONExporter:
         if not isinstance(entry, Entry):
             raise InvalidEntryTypeError(
                 "L'entrée doit être une instance de Entry."
+            )
         entree_dict = {
             "id": entry.id,
             "name": entry.name,
