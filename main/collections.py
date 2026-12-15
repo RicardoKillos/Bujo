@@ -59,3 +59,16 @@ class Collection:
     def is_empty(self) -> bool:
         """Indique si la collection est vide."""
         return len(self._entries) == 0
+
+    def add_entry(self, entry: Entry) -> str:
+        """Ajoute une entrée dans la collection."""
+        if not isinstance(entry, Entry):
+            raise InvalidEntryTypeError(
+                "L'objet ajouté doit être une entrée valide."
+            )
+        if entry.id in self._entries:
+            raise EntryAlreadyExistsError(
+                "Cette entrée figure déjà dans la collection."
+            )
+        self._entries[entry.id] = entry
+        return entry.id
