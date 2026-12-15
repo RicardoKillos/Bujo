@@ -3,7 +3,7 @@
 from typing import Dict, List
 from uuid import uuid4
 
-from .entries import Entry, Task, Event, Note
+from .entries import Entry
 from .exeptions import (
     EmptyNameError,
     EntryAlreadyExistsError,
