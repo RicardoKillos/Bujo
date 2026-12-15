@@ -42,3 +42,57 @@ class JSONExporter:
         elif isinstance(entry, Note):
             entree_dict["type"] = "Note"
         return entree_dict
+
+def dict_to_entry(self, data: Dict[str, Any]) -> Entry:
+        """Reconstruit une entrée à partir d'un dictionnaire JSON."""
+        entry_type = data.get("type")
+        log_day = date.fromisoformat(data["log_date"])
+        sig_val = data.get("signifier")
+        signifier = Signifier(sig_val) if sig_val else None
+
+        if entry_type == "Task":
+            task = Task(
+                data["name"], data.get("description", ""), log_day, signifier
+            )
+            status_name = data.get("status", "TODO")
+            if status_name == TaskStatus.DONE.name:
+                task.mark_as_completed()
+            elif status_name == TaskStatus.MIGRATED.name:
+                task.mark_as_migrated()
+            elif status_name == TaskStatus.SCHEDULED.name:
+                task.mark_as_scheduled()
+            elif status_name == TaskStatus.CANCELLED.name:
+                task.mark_as_cancelled()
+            return task
+
+        if entry_type == "Event":
+            ev_day = date.fromisoformat(data["event_date"])
+            ev_time = (
+                time.fromisoformat(data["event_time"])
+                if data.get("event_time")
+                else None
+            )
+            return Event(
+                data["name"],
+                data.get("description", ""),
+                log_day,
+                ev_day,
+                ev_time,
+                signifier,
+            )
+
+        if entry_type == "Note":
+            return Note(
+                data["name"], data.get("description", ""), log_day, signifier
+            )
+
+        raise InvalidEntryTypeError(f"Type d'entrée inconnu : {entry_type}")
+
+def export_to_dict(self) -> Dict[str, Any]:
+    """Exporte toutes les entrées du journal dans un dictionnaire."""
+    return {
+         "entries": [
+            self.entry_to_dict(entry)
+            for entry in self.journal.list_entries()
+        ]
+    }
