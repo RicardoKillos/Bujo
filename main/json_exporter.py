@@ -1,3 +1,5 @@
+"""Sauvegarde et rechargement JSON du Bullet Journal."""
+
 import json
 from .entries import Entry, Task, Event, Note
 from .exeptions import InvalidEntryTypeError
