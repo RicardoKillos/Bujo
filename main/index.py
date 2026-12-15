@@ -22,6 +22,7 @@ class Index:
         self._by_date: Dict[date, Set[str]] = {}
         self._by_type: Dict[Type[Entry], Set[str]] = {}
         self._by_signifier: Dict[Signifier, Set[str]] = {}
+
     @property
     def entries(self) -> List[Entry]:
         """Retourne toutes les entrées indexées."""
