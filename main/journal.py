@@ -23,7 +23,7 @@ class Journal:
 
     def __init__(self) -> None:
         """Initialise un journal vide."""
-        self._monthly_logs: Dict[tuple, MonthlyLog] = {}
+        self._monthly_logs: Dict[Tuple[int, int], MonthlyLog] = {}
         self._index = Index()
         self._collection_manager = CollectionManager()
         self._future_log = FutureLog()
@@ -45,21 +45,16 @@ class Journal:
 
     def _validate_date(self, log_date: date) -> None:
         """Vérifie qu'une date est valide."""
-
         if not isinstance(log_date, date) or isinstance(log_date, datetime):
             raise InvalidDateError("La date fournie est invalide.")
 
     def add_monthly_log(self, monthly_log: MonthlyLog) -> None:
         """Ajoute un journal mensuel."""
-
         if not isinstance(monthly_log, MonthlyLog):
             raise InvalidEntryTypeError("Un objet MonthlyLog est nécessaire.")
-
         key = (monthly_log.year, monthly_log.month)
-
         if key in self._monthly_logs:
             raise EntryAlreadyExistsError("Ce journal mensuel existe déjà.")
-
         self._monthly_logs[key] = monthly_log
 
     def get_monthly_log(
@@ -69,16 +64,12 @@ class Journal:
         create: bool = False,
     ) -> MonthlyLog:
         """Récupère un journal mensuel."""
-
         key = (year, month)
-
         if key not in self._monthly_logs:
             if not create:
                 raise EntryNotFoundError("Aucun journal mensuel trouvé.")
-
             monthly_log = MonthlyLog(year, month)
             self._monthly_logs[key] = monthly_log
-
         return self._monthly_logs[key]
 
     def get_daily_log(
@@ -87,95 +78,77 @@ class Journal:
         create: bool = False,
     ) -> DailyLog:
         """Récupère un journal quotidien."""
-
         self._validate_date(log_date)
-
         monthly_log = self.get_monthly_log(
             log_date.year,
             log_date.month,
             create=create,
         )
-
         try:
             return monthly_log.get_daily_log(log_date)
-
         except EntryNotFoundError:
             if not create:
                 raise
-
             daily_log = DailyLog(log_date)
             monthly_log.add_daily_log(daily_log)
-
             return daily_log
 
     def add_entry(self, entry: Entry) -> str:
         """Ajoute une entrée au journal."""
-
         if not isinstance(entry, Entry):
-            raise InvalidEntryTypeError("L'objet doit être une entrée valide.")
-
-        daily_log = self.get_daily_log(
-            entry.log_date,
-            create=True,
-        )
-
-        # Évite qu'un même identifiant existe déjà ailleurs.
+            raise InvalidEntryTypeError(
+                "L'objet doit être une entrée valide."
+            )
         try:
             self.get_entry(entry.id)
         except EntryNotFoundError:
             pass
         else:
-            raise EntryAlreadyExistsError("Cette entrée existe déjà dans le journal.")
+            raise EntryAlreadyExistsError(
+                "Cette entrée existe déjà dans le journal."
+            )
 
+        daily_log = self.get_daily_log(entry.log_date, create=True)
         entry_id = daily_log.add_entry(entry)
         try:
             self._index.add_entry(entry)
         except Exception:
-            # Si l'index refuse l'entrée, on annule son ajout au Daily Log.
             daily_log.remove_entry(entry_id)
             raise
         return entry_id
 
     def get_entry(self, entry_id: str) -> Entry:
         """Recherche une entrée dans tous les journaux."""
-
         if not isinstance(entry_id, str) or not entry_id:
             raise EntryNotFoundError("L'identifiant fourni est invalide.")
-
         for monthly_log in self._monthly_logs.values():
             for daily_log in monthly_log.list_daily_logs():
                 try:
                     return daily_log.get_entry(entry_id)
                 except EntryNotFoundError:
                     continue
-
         raise EntryNotFoundError(
             f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
         )
 
     def remove_entry(self, entry_id: str) -> None:
-        """Supprime une entrée du journal et de son index."""
+        """Supprime une entrée du journal, de son index et du Future Log."""
         entry = self.get_entry(entry_id)
         daily_log = self.get_daily_log(entry.log_date)
-
         self._index.remove_entry(entry_id)
-
         try:
             daily_log.remove_entry(entry_id)
         except Exception:
-            # Si la suppression du Daily Log échoue,
-            # on restaure l'entrée dans l'index.
             self._index.add_entry(entry)
             raise
+        if self._future_log.contains(entry_id):
+            self._future_log.remove_entry(entry_id)
 
     def complete_task(self, entry_id: str) -> None:
         """Termine une tâche."""
-
         entry = self.get_entry(entry_id)
-
         if not isinstance(entry, Task):
             raise InvalidEntryTypeError("Seule une tâche peut être terminée.")
-
         entry.mark_as_completed()
         if self._future_log.contains(entry_id):
             self._future_log.remove_entry(entry_id)
@@ -186,11 +159,8 @@ class Journal:
         new_date: date,
     ) -> None:
         """Migre une tâche vers un autre jour et met à jour les index."""
-
         self._validate_date(new_date)
-
         entry = self.get_entry(entry_id)
-
         if not isinstance(entry, Task):
             raise InvalidEntryTypeError("Seule une tâche peut être migrée.")
 
@@ -200,16 +170,18 @@ class Journal:
             TaskStatus.SCHEDULED,
             TaskStatus.MIGRATED,
         ):
-            raise InvalidEntryTypeError("Cette tâche ne peut pas être migrée.")
+            raise InvalidTaskTransitionError(
+                "Cette tâche ne peut pas être migrée."
+            )
 
         old_date = entry.log_date
         if old_date == new_date:
-            raise InvalidDateError("La tâche est déjà dans ce journal quotidien.")
+            raise InvalidDateError(
+                "La tâche est déjà dans ce journal quotidien."
+            )
 
         old_daily_log = self.get_daily_log(old_date)
         new_daily_log = self.get_daily_log(new_date, create=True)
-
-        # Mémorise la présence de la tâche dans le Future Log.
         was_in_future_log = self._future_log.contains(entry_id)
 
         index_removed = False
@@ -219,7 +191,6 @@ class Journal:
         index_added = False
 
         old_daily_log.remove_entry(entry_id)
-
         try:
             self._index.remove_entry(entry_id)
             index_removed = True
@@ -228,7 +199,6 @@ class Journal:
                 self._future_log.remove_entry(entry_id)
                 future_removed = True
 
-            # mark_as_migrated() attend une tâche au statut TODO.
             if entry.status != TaskStatus.TODO:
                 entry.mark_as_todo()
 
@@ -241,37 +211,27 @@ class Journal:
             self._index.add_entry(entry)
             index_added = True
 
-            # Réinsère la tâche dans le bon mois du Future Log.
             if was_in_future_log:
                 self._future_log.add_entry(entry)
                 future_added = True
-
         except Exception:
-            # Annule les opérations effectuées.
             if future_added:
                 self._future_log.remove_entry(entry_id)
-
             if new_entry_added:
                 new_daily_log.remove_entry(entry_id)
-
             if index_added:
                 self._index.remove_entry(entry_id)
             entry.move_to_log(old_date)
             entry.mark_as_todo()
-
             if old_status == TaskStatus.SCHEDULED:
                 entry.mark_as_scheduled()
             elif old_status == TaskStatus.MIGRATED:
                 entry.mark_as_migrated()
-
             old_daily_log.add_entry(entry)
-
             if index_removed:
                 self._index.add_entry(entry)
-
             if future_removed:
                 self._future_log.add_entry(entry)
-
             raise
 
     def schedule_task(
@@ -279,83 +239,77 @@ class Journal:
         entry_id: str,
         new_date: Optional[date] = None,
     ) -> None:
-        """Planifie une tâche."""
-
+        """Planifie une tâche dans le Future Log."""
         entry = self.get_entry(entry_id)
-
         if not isinstance(entry, Task):
             raise InvalidEntryTypeError("Seule une tâche peut être planifiée.")
-
         if new_date is not None:
             self._validate_date(new_date)
-
             if entry.log_date != new_date:
                 raise InvalidDateError(
                     "La planification vers une autre date "
                     "doit passer par migrate_task()."
                 )
-
         entry.mark_as_scheduled()
         self._future_log.add_entry(entry)
 
     def cancel_task(self, entry_id: str) -> None:
         """Annule une tâche."""
-
         entry = self.get_entry(entry_id)
-
         if not isinstance(entry, Task):
             raise InvalidEntryTypeError("Seule une tâche peut être annulée.")
-
         entry.mark_as_cancelled()
         if self._future_log.contains(entry_id):
             self._future_log.remove_entry(entry_id)
 
     def list_entries(self) -> List[Entry]:
         """Retourne toutes les entrées du journal."""
-
-        entries = []
-
-        for monthly_log in self._monthly_logs.values():
+        entries: List[Entry] = []
+        for monthly_log in self.list_monthly_logs():
             entries.extend(monthly_log.list_entries())
-
         return entries
 
     def list_tasks(self) -> List[Task]:
         """Retourne toutes les tâches du journal."""
-
-        return [entry for entry in self.list_entries() if isinstance(entry, Task)]
+        return [
+            entry
+            for entry in self.list_entries()
+            if isinstance(entry, Task)
+        ]
 
     def list_pending_tasks(self) -> List[Task]:
         """Retourne les tâches encore à faire."""
+        return [
+            task
+            for task in self.list_tasks()
+            if task.status == TaskStatus.TODO
+        ]
 
-        return [task for task in self.list_tasks() if task.status == TaskStatus.TODO]
+    def list_events(self) -> List[Event]:
+        """Retourne tous les événements du journal."""
+        return [
+            entry
+            for entry in self.list_entries()
+            if isinstance(entry, Event)
+        ]
+
+    def list_notes(self) -> List[Note]:
+        """Retourne toutes les notes du journal."""
+        return [
+            entry
+            for entry in self.list_entries()
+            if isinstance(entry, Note)
+        ]
 
     def list_monthly_logs(self) -> List[MonthlyLog]:
         """Retourne tous les journaux mensuels."""
-
-        return [self._monthly_logs[key] for key in sorted(self._monthly_logs)]
-
-    def __len__(self) -> int:
-        """Retourne le nombre total d'entrées."""
-
-        return len(self.list_entries())
-
-    def __str__(self) -> str:
-        """Retourne une représentation du journal."""
-
-        if not self._monthly_logs:
-            return "=== Bullet Journal ===\n(Aucun journal)"
-
-        lines = ["=== Bullet Journal ==="]
-
-        for monthly_log in self.list_monthly_logs():
-            lines.append("")
-            lines.append(monthly_log.render())
-
-        return "\n".join(lines)
+        return [
+            self._monthly_logs[key]
+            for key in sorted(self._monthly_logs)
+        ]
 
     def create_collection(self, name: str, description: str = "") -> str:
-        """Crée une collection dans le journal."""
+        """Ajoute une collection dans le journal."""
         return self._collection_manager.add_collection(name, description)
 
     def get_collection(self, collection_id: str) -> Collection:
@@ -366,12 +320,12 @@ class Journal:
         """Supprime une collection."""
         return self._collection_manager.remove_collection(collection_id)
 
-    def add_entry_to_collection(self, entry_id: str, collection_id: str) -> None:
+    def add_entry_to_collection(
+        self, entry_id: str, collection_id: str
+    ) -> None:
         """Ajoute une entrée du journal à une collection."""
-
         entry = self.get_entry(entry_id)
         collection = self.get_collection(collection_id)
-
         collection.add_entry(entry)
 
     def remove_entry_from_collection(
@@ -380,9 +334,7 @@ class Journal:
         collection_id: str,
     ) -> Entry:
         """Retire une entrée d'une collection."""
-
         collection = self.get_collection(collection_id)
-
         return collection.remove_entry(entry_id)
 
     def __len__(self) -> int:
