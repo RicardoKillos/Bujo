@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, Union
 
 from .entries import Entry, Task, Event, Note
-from .exeptions import InvalidEntryTypeError
+from .exceptions import InvalidEntryTypeError
 
 
 class JSONExporter:
