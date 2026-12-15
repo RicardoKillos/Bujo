@@ -96,3 +96,40 @@ class Collection:
 
 class CollectionManager:
     """Gère l'ensemble des collections du Bullet Journal."""
+
+    def __init__(self) -> None:
+        """Initialise un gestionnaire de collections vide."""
+        self._collections: Dict[str, Collection] = {}
+
+    def add_collection(self, name: str, description: str = "") -> str:
+        """Crée et enregistre une nouvelle collection."""
+        collection = Collection(name, description)
+        self._collections[collection.id] = collection
+        return collection.id
+
+    def get_collection(self, collection_id: str) -> Collection:
+        """Récupère une collection par son identifiant."""
+        if not isinstance(collection_id, str) or not collection_id:
+            raise EntryNotFoundError(
+                "L'identifiant de collection est invalide."
+            )
+        try:
+            return self._collections[collection_id]
+        except KeyError:
+            raise EntryNotFoundError(
+                f"Aucune collection trouvée : {collection_id}"
+            ) from None
+
+    def remove_collection(self, collection_id: str) -> Collection:
+        """Supprime une collection et la retourne."""
+        collection = self.get_collection(collection_id)
+        del self._collections[collection.id]
+        return collection
+
+    def list_collections(self) -> List[Collection]:
+        """Retourne toutes les collections enregistrées."""
+        return list(self._collections.values())
+
+    def __len__(self) -> int:
+        """Retourne le nombre de collections."""
+        return len(self._collections)
