@@ -1,3 +1,5 @@
+"""Script de démonstration de la bibliothèque Bullet Journal."""
+
 from datetime import date
 
 from main.entries import Task, Event, Note
