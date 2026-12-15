@@ -6,15 +6,17 @@ from .exeptions import InvalidEntryTypeError
 
 
 class JSONExporter:
-    def __init__(self, journal):
+    """Exporte et recharge un Bullet Journal au format JSON."""
+
+    def __init__(self, journal: Any) -> None:
+        """Initialise l'exporteur avec une instance de Journal."""
         self.journal = journal
 
-    def entry_to_dict(self, entry: Entry) -> dict:
-        """Convertit une entrée en dictionnaire."""
-
+    def entry_to_dict(self, entry: Entry) -> Dict[str, Any]:
+        """Convertit une entrée en dictionnaire sérialisable."""
         if not isinstance(entry, Entry):
-            raise InvalidEntryTypeError("L'entrée doit être une instance de Entry.")
-
+            raise InvalidEntryTypeError(
+                "L'entrée doit être une instance de Entry."
         entree_dict = {
             "id": entry.id,
             "name": entry.name,
