@@ -1,6 +1,10 @@
 """Sauvegarde et rechargement JSON du Bullet Journal."""
 
 import json
+from datetime import date, time
+from pathlib import Path
+from typing import Any, Dict, Union
+
 from .entries import Entry, Task, Event, Note
 from .exeptions import InvalidEntryTypeError
 
