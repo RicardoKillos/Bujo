@@ -1,3 +1,5 @@
+"""Indexation et recherche rapide des entrées du Bullet Journal."""
+
 from datetime import date, datetime
 from typing import Dict, List, Set
 
