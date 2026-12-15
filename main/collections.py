@@ -93,3 +93,6 @@ class Collection:
     def __len__(self) -> int:
         """Retourne le nombre d'entrées de la collection."""
         return len(self._entries)
+
+class CollectionManager:
+    """Gère l'ensemble des collections du Bullet Journal."""
