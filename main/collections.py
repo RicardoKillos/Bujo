@@ -4,7 +4,7 @@ from typing import Dict, List
 from uuid import uuid4
 
 from .entries import Entry
-from .exeptions import (
+from .exceptions import (
     EmptyNameError,
     EntryAlreadyExistsError,
     EntryNotFoundError,
@@ -15,18 +15,19 @@ from .exeptions import (
 class Collection:
     """Regroupe des entrées autour d'un thème."""
 
-    def __init__(self, name: str, description: str = ""):
+    def __init__(self, name: str, description: str = "") -> None:
         """Initialise une collection."""
-
         if not isinstance(name, str) or not name.strip():
-            raise EmptyNameError("Le nom de la collection ne peut pas être vide.")
-
+            raise EmptyNameError(
+                "Le nom de la collection ne peut pas être vide."
+            )
         if not isinstance(description, str):
-            raise ValueError("La description doit être une chaîne de caractères.")
-
-        self._id = str(uuid4())
-        self._name = name.strip()
-        self._description = description.strip()
+            raise ValueError(
+                "La description doit être une chaîne de caractères."
+            )
+        self._id: str = str(uuid4())
+        self._name: str = name.strip()
+        self._description: str = description.strip()
         self._entries: Dict[str, Entry] = {}
 
     @property
