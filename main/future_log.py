@@ -2,6 +2,7 @@ from datetime import date
 from typing import Dict, List
 
 from .entries import Entry
+from .exeptions import EntryNotFoundError, InvalidEntryTypeError
 
 
 class FutureLog:
