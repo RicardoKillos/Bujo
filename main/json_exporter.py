@@ -43,7 +43,7 @@ class JSONExporter:
             entree_dict["type"] = "Note"
         return entree_dict
 
-def dict_to_entry(self, data: Dict[str, Any]) -> Entry:
+    def dict_to_entry(self, data: Dict[str, Any]) -> Entry:
         """Reconstruit une entrée à partir d'un dictionnaire JSON."""
         entry_type = data.get("type")
         log_day = date.fromisoformat(data["log_date"])
@@ -88,19 +88,27 @@ def dict_to_entry(self, data: Dict[str, Any]) -> Entry:
 
         raise InvalidEntryTypeError(f"Type d'entrée inconnu : {entry_type}")
 
-def export_to_dict(self) -> Dict[str, Any]:
-    """Exporte toutes les entrées du journal dans un dictionnaire."""
-    return {
-         "entries": [
-            self.entry_to_dict(entry)
-            for entry in self.journal.list_entries()
-        ]
-    }
+    def export_to_dict(self) -> Dict[str, Any]:
+        """Exporte toutes les entrées du journal dans un dictionnaire."""
+        return {
+            "entries": [
+                self.entry_to_dict(entry)
+                for entry in self.journal.list_entries()
+            ]
+        }
 
-def save_to_json(self, filepath: Union[str, Path]) -> None:
+    def save_to_json(self, filepath: Union[str, Path]) -> None:
         """Sauvegarde le journal dans un fichier JSON."""
         path = Path(filepath)
         path.write_text(
             json.dumps(self.export_to_dict(), indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
+
+    def load_from_json(self, filepath: Union[str, Path]) -> None:
+        """Charge les entrées d'un fichier JSON dans le journal."""
+        path = Path(filepath)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for item in payload.get("entries", []):
+            entry = self.dict_to_entry(item)
+            self.journal.add_entry(entry)
