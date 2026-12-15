@@ -1,3 +1,5 @@
+"""Gestion des collections thématiques du Bullet Journal."""
+
 from typing import Dict, List
 from uuid import uuid4
 
