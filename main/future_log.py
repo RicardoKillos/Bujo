@@ -4,13 +4,12 @@ from datetime import date
 from typing import Dict, List, Tuple
 
 from .entries import Entry
-from .exeptions import (
+from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
-    InvalidEntryTypeError,
     InvalidDateError,
+    InvalidEntryTypeError,
 )
-
 
 class FutureLog:
     """Gère les entrées prévues pour les mois futurs."""
