@@ -96,3 +96,11 @@ def export_to_dict(self) -> Dict[str, Any]:
             for entry in self.journal.list_entries()
         ]
     }
+
+def save_to_json(self, filepath: Union[str, Path]) -> None:
+        """Sauvegarde le journal dans un fichier JSON."""
+        path = Path(filepath)
+        path.write_text(
+            json.dumps(self.export_to_dict(), indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
