@@ -22,7 +22,7 @@ class JSONExporter:
             raise InvalidEntryTypeError(
                 "L'entrée doit être une instance de Entry."
             )
-        entree_dict = {
+        entree_dict: Dict[str, Any] = {
             "id": entry.id,
             "name": entry.name,
             "description": entry.description,
@@ -32,10 +32,13 @@ class JSONExporter:
         }
         if isinstance(entry, Task):
             entree_dict["type"] = "Task"
-            entree_dict["status"] = entry.status.value
+            entree_dict["status"] = entry.status.name
         elif isinstance(entry, Event):
             entree_dict["type"] = "Event"
             entree_dict["event_date"] = entry.event_date.isoformat()
+            entree_dict["event_time"] = (
+                entry.event_time.isoformat() if entry.event_time else None
+            )
         elif isinstance(entry, Note):
             entree_dict["type"] = "Note"
         return entree_dict
