@@ -89,8 +89,7 @@ class JSONExporter:
         raise InvalidEntryTypeError(f"Type d'entrée inconnu : {entry_type}")
 
     def export_to_dict(self) -> Dict[str, Any]:
-        """Exporte toutes les entrées du journal dans un dictionnaire."""
-        return {
+        """Retourne toutes les entrées du journal dans un dictionnaire."""        return {
             "entries": [
                 self.entry_to_dict(entry)
                 for entry in self.journal.list_entries()
