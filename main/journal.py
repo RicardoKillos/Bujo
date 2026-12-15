@@ -388,3 +388,13 @@ class Journal:
     def __len__(self) -> int:
         """Retourne le nombre total d'entrées."""
         return len(self.list_entries())
+
+    def __str__(self) -> str:
+        """Retourne une représentation du journal."""
+        if not self._monthly_logs:
+            return "=== Bullet Journal ===\n(Aucun journal)"
+        lines = ["=== Bullet Journal ==="]
+        for monthly_log in self.list_monthly_logs():
+            lines.append("")
+            lines.append(monthly_log.render())
+        return "\n".join(lines)
