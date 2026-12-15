@@ -1,0 +1,32 @@
+import json
+from .entries import Entry, Task, Event, Note
+from .exeptions import InvalidEntryTypeError
+
+
+class JSONExporter:
+    def __init__(self, journal):
+        self.journal = journal
+
+    def entry_to_dict(self, entry: Entry) -> dict:
+        """Convertit une entrée en dictionnaire."""
+
+        if not isinstance(entry, Entry):
+            raise InvalidEntryTypeError("L'entrée doit être une instance de Entry.")
+
+        entree_dict = {
+            "id": entry.id,
+            "name": entry.name,
+            "description": entry.description,
+            "creation_date": entry.creation_date.isoformat(),
+            "log_date": entry.log_date.isoformat(),
+            "signifier": entry.signifier.value if entry.signifier else None,
+        }
+        if isinstance(entry, Task):
+            entree_dict["type"] = "Task"
+            entree_dict["status"] = entry.status.value
+        elif isinstance(entry, Event):
+            entree_dict["type"] = "Event"
+            entree_dict["event_date"] = entry.event_date.isoformat()
+        elif isinstance(entry, Note):
+            entree_dict["type"] = "Note"
+        return entree_dict
