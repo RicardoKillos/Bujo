@@ -1,14 +1,15 @@
 """Indexation et recherche rapide des entrées du Bullet Journal."""
 
 from datetime import date, datetime
-from typing import Dict, List, Set
+from typing import Dict, List, Set, Type
 
-from .entries import Entry, Task, Event, Note
-from .exeptions import (
+from .entries import Entry, Signifier
+from .exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
-    InvalidEntryTypeError,
     InvalidDateError,
+    InvalidEntryTypeError,
+    InvalidSignifierError,
 )
 
 
