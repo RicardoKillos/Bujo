@@ -17,7 +17,6 @@ class FutureLog:
         """Initialise un Future Log vide."""
         self._entries: Dict[Tuple[int, int], List[Entry]] = {}
 
-
     @property
     def entries(self) -> List[Entry]:
         """Retourne toutes les entrées du Future Log."""
@@ -26,13 +25,12 @@ class FutureLog:
     @property
     def count(self) -> int:
         """Retourne le nombre d'entrées."""
-        return len(self._entries)
+        return len(self)
 
     @property
     def is_empty(self) -> bool:
         """Indique si le Future Log est vide."""
-        return len(self._entries) == 0
-
+        return len(self) == 0
 
     def add_entry(self, entry: Entry) -> str:
         """Ajoute une entrée au Future Log."""
@@ -80,3 +78,28 @@ class FutureLog:
         raise EntryNotFoundError(
             f"Aucune entrée trouvée avec l'identifiant {entry_id}."
         )
+
+    def contains(self, entry_id: str) -> bool:
+        """Vérifie si une entrée existe dans le Future Log."""
+
+        return any(
+            entry.id == entry_id
+            for entries in self._entries.values()
+            for entry in entries
+        )
+
+    def get_entries_by_month(self, year: int, month: int) -> List[Entry]:
+        """Retourne les entrées prévues pour un mois précis."""
+
+        if not isinstance(year, int) or isinstance(year, bool):
+            raise InvalidDateError("L'année doit être un entier.")
+
+        if not isinstance(month, int) or isinstance(month, bool):
+            raise InvalidDateError("Le mois doit être un entier.")
+
+        try:
+            date(year, month, 1)
+        except ValueError as error:
+            raise InvalidDateError("L'année ou le mois est invalide.") from error
+
+        return list(self._entries.get((year, month), []))
