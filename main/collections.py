@@ -72,3 +72,14 @@ class Collection:
             )
         self._entries[entry.id] = entry
         return entry.id
+
+    def get_entry(self, entry_id: str) -> Entry:
+        """Récupère une entrée de la collection par identifiant."""
+        if not isinstance(entry_id, str) or not entry_id:
+            raise EntryNotFoundError("L'identifiant fourni est invalide.")
+        try:
+            return self._entries[entry_id]
+        except KeyError:
+            raise EntryNotFoundError(
+                f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
+            ) from None
