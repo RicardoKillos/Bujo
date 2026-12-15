@@ -5,7 +5,7 @@ from datetime import date, time
 from pathlib import Path
 from typing import Any, Dict, Union
 
-from .entries import Entry, Task, Event, Note
+from .entries import Entry, Event, Note, Signifier, Task, TaskStatus
 from .exceptions import InvalidEntryTypeError
 
 
