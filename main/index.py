@@ -79,13 +79,14 @@ class Index:
             self._by_signifier[entry.signifier].discard(entry_id)
             if not self._by_signifier[entry.signifier]:
                 del self._by_signifier[entry.signifier]
-
+                
     def get_entry(self, entry_id: str) -> Entry:
         """Recherche une entrée indexée par son identifiant."""
         if not isinstance(entry_id, str) or entry_id not in self._entries:
             raise EntryNotFoundError(
                 f"Aucune entrée indexée avec l'identifiant : {entry_id}"
             )
+
         return self._entries[entry_id]
 
     def search_by_date(self, log_date: date) -> List[Entry]:
