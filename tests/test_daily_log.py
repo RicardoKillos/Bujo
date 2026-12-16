@@ -3,7 +3,7 @@ import pytest
 from datetime import date, datetime
 
 from main.daily_log import DailyLog
-from main.entries import Note, Task, Event, TaskStatus
+from main.entries import Note, Task, Event
 from main.exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
