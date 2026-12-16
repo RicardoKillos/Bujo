@@ -1,6 +1,5 @@
 import logging
 import pytest
-from pathlib import Path
 
 from main import logger as logger_module
 
