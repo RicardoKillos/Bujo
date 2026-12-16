@@ -237,11 +237,12 @@ class Journal:
             if future_removed:
                 self._future_log.add_entry(entry)
             raise
-            self.logger.debug(
-                "Tâche migrée : %s vers le %s",
-                entry_id,
-                new_date
-            )
+
+        self.logger.debug(
+            "Tâche migrée : %s vers le %s",
+            entry_id,
+            new_date,
+        )
 
     def schedule_task(
         self,
