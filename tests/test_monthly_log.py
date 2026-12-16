@@ -3,7 +3,7 @@ from datetime import date, datetime
 
 from main.monthly_log import MonthlyLog
 from main.daily_log import DailyLog
-from main.entries import Task, Event, Note, TaskStatus
+from main.entries import Task, Event, Note
 from main.exceptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
@@ -504,7 +504,6 @@ def test_render_objectives_and_daily_logs(monthly_log):
 
     assert "Faire du sport" in result
     assert "Journaux quotidiens :" in result
-
 
 
 def test_str_monthly_log(monthly_log):
