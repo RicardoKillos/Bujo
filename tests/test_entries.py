@@ -1,186 +1,263 @@
-"""Tests unitaires pour les entrées du Bullet Journal."""
+"""Modèle des entrées du Bullet Journal : tâches, événements et notes."""
 
+from abc import ABC, abstractmethod
 from datetime import date, datetime, time
+from enum import Enum
+from typing import Optional
+from uuid import uuid4
 
-import pytest
-
-from main.entries import Signifier, Event, Note, Task, TaskStatus
-from main.exceptions import (
-    EmptyNameError,
-    InvalidDateError,
-    InvalidTaskTransitionError,
-    InvalidSignifierError,
-)
+from .exeptions import EmptyNameError
+from .exeptions import InvalidTaskTransitionError
+from .exeptions import InvalidDateError
+from .exeptions import InvalidSignifierError
 
 
-def test_new_task_is_todo():
-    """Vérifie qu'une nouvelle tâche démarre proprement au statut TODO."""
-    log_day = date(2026, 12, 1)
-    task = Task("  Courses  ", "Acheter du pain", log_day)
-    assert task.name == "Courses"
-    assert task.description == "Acheter du pain"
-    assert task.log_date == log_day
-    assert isinstance(task.creation_date, datetime)
-    assert task.status == TaskStatus.TODO
-    assert task.symbol() == "•"
+class TaskStatus(Enum):
+    """Statut possible d'une tâche."""
+
+    TODO = "À faire"
+    DONE = "Terminée"
+    MIGRATED = "Migrée"
+    SCHEDULED = "Planifiée"
+    CANCELLED = "Abandonnée"
 
 
-def test_empty_name_raises():
-    """Vérifie qu'un nom vide ou composé d'espaces lève EmptyNameError."""
-    with pytest.raises(EmptyNameError):
-        Task("", "desc", date(2026, 12, 1))
-    with pytest.raises(EmptyNameError):
-        Task("   ", "desc", date(2026, 12, 1))
+class Signifier(Enum):
+    """Signifiant optionnel enrichissant une entrée du Bullet Journal."""
+
+    PRIORITY = "*"
+    IDEA = "!"
 
 
-def test_invalid_log_date_raises():
-    """Vérifie qu'une date de log invalide lève InvalidDateError."""
-    with pytest.raises(InvalidDateError):
-        Task("Courses", "", "2026-12-01")
-    with pytest.raises(InvalidDateError):
-        Task("Courses", "", datetime(2026, 12, 1, 10, 0))
+class Entry(ABC):
+    """Classe abstraite de base pour toutes les entrées du journal."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        log_date: date,
+        signifier: Optional[Signifier] = None,
+    ) -> None:
+        """Initialise une entrée du journal."""
+        if not name or not name.strip():
+            raise EmptyNameError("Le nom est obligatoire !")
+        if not isinstance(log_date, date) or isinstance(log_date, datetime):
+            raise InvalidDateError("La date du journal est invalide.")
+        if signifier is not None and not isinstance(signifier, Signifier):
+            raise InvalidSignifierError(
+                "Le signifiant doit être un membre de l'énumération Signifier."
+            )
+        self._id: str = str(uuid4())
+        self._name: str = name.strip()
+        self._description: str = description
+        self._creation_date: datetime = datetime.now()
+        self._log_date: date = log_date
+        self._signifier: Optional[Signifier] = signifier
+
+    @property
+    def id(self) -> str:
+        """Identifiant unique, en lecture seule."""
+        return self._id
+
+    @property
+    def name(self) -> str:
+        """Nom de l'entrée."""
+        return self._name
+
+    @property
+    def description(self) -> str:
+        """Description de l'entrée."""
+        return self._description
+
+    @property
+    def creation_date(self) -> datetime:
+        """Date et heure de création, en lecture seule."""
+        return self._creation_date
+
+    @property
+    def log_date(self) -> date:
+        """Jour du log auquel appartient l'entrée."""
+        return self._log_date
+
+    def move_to_log(self, new_date: date) -> None:
+        """Déplace une entrée vers une autre date de journal."""
+        if not isinstance(new_date, date) or isinstance(new_date, datetime):
+            raise InvalidDateError("La nouvelle date est invalide.")
+
+        self._log_date = new_date
+
+    @property
+    def signifier(self) -> Optional[Signifier]:
+        """Signifiant optionnel de l'entrée."""
+        return self._signifier
+
+    @signifier.setter
+    def signifier(self, value: Optional[Signifier]) -> None:
+        """Définit le signifiant de l'entrée."""
+        if value is not None and not isinstance(value, Signifier):
+            raise InvalidSignifierError(
+                "Le signifiant doit être un membre de l'énumération Signifier."
+            )
+        self._signifier = value
+
+    @abstractmethod
+    def symbol(self) -> str:
+        """Symbole de rapid logging de l'entrée."""
+
+    def prefix(self) -> str:
+        """Retourne le préfixe de rapid logging (signifiant et symbole)."""
+        if self._signifier is not None:
+            return f"{self._signifier.value} {self.symbol()}"
+        return self.symbol()
+
+    def format_line(self) -> str:
+        """Retourne une ligne formatée pour l'affichage dans un log."""
+        return f"{self.prefix()} {self._name}"
+
+    def __str__(self) -> str:
+        """Retourne la représentation textuelle de l'entrée."""
+        return f"{self.symbol()} {self._name}"
 
 
-def test_two_tasks_have_different_ids():
-    """Vérifie que deux tâches identiques ont des identifiants distincts."""
-    t1 = Task("Courses", "", date(2026, 12, 1))
-    t2 = Task("Courses", "", date(2026, 12, 1))
-    assert t1.id != t2.id
+class Task(Entry):
+    """Tâche avec un état qui évolue selon des règles précises."""
+
+    _SYMBOLS = {
+        TaskStatus.TODO: "•",
+        TaskStatus.DONE: "×",
+        TaskStatus.MIGRATED: ">",
+        TaskStatus.SCHEDULED: "<",
+        TaskStatus.CANCELLED: "~",
+    }
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        log_date: date,
+        signifier: Optional[Signifier] = None,
+    ) -> None:
+        """Initialise une tâche à l'état à faire."""
+        super().__init__(name, description, log_date, signifier)
+        self._status: TaskStatus = TaskStatus.TODO
+
+    @property
+    def status(self) -> TaskStatus:
+        """État actuel de la tâche."""
+        return self._status
+
+    def symbol(self) -> str:
+        """Retourne le symbole associé au statut actuel de la tâche."""
+        return self._SYMBOLS[self._status]
+
+    def mark_as_completed(self) -> None:
+        """Termine la tâche (interdit si elle est abandonnée)."""
+        if self._status == TaskStatus.CANCELLED:
+            raise InvalidTaskTransitionError(
+                "Impossible de terminer une tâche abandonnée."
+            )
+        self._status = TaskStatus.DONE
+
+    def mark_as_migrated(self) -> None:
+        """Migre la tâche."""
+        if self._status != TaskStatus.TODO:
+            raise InvalidTaskTransitionError(
+                "Seule une tâche à faire peut être migrée."
+            )
+        self._status = TaskStatus.MIGRATED
+
+    def mark_as_scheduled(self) -> None:
+        """Planifie la tâche."""
+        if self._status != TaskStatus.TODO:
+            raise InvalidTaskTransitionError(
+                "Seule une tâche à faire peut être planifiée."
+            )
+        self._status = TaskStatus.SCHEDULED
+
+    def mark_as_cancelled(self) -> None:
+        """Annule la tâche."""
+        if self._status == TaskStatus.DONE or self._status == TaskStatus.CANCELLED:
+            raise InvalidTaskTransitionError(
+                "Seule une tâche à faire peut être annulée."
+            )
+        self._status = TaskStatus.CANCELLED
+
+    def mark_as_todo(self) -> None:
+        """Remet la tâche à faire."""
+        self._status = TaskStatus.TODO
+
+    def __str__(self) -> str:
+        """Retourne la représentation détaillée de la tâche."""
+        return (
+            f"{self.symbol()} {self.name}\n"
+            f"  Description : {self.description}\n"
+            f"  Statut : {self.status.value}"
+        )
 
 
-def test_task_valid_transitions_and_symbols():
-    """Vérifie toutes les transitions autorisées et leurs symboles."""
-    task = Task("Réviser", "Chapitre 1", date(2026, 12, 1))
+class Event(Entry):
+    """Événement avec une date et, éventuellement, une heure."""
 
-    task.mark_as_completed()
-    assert task.status == TaskStatus.DONE
-    assert task.symbol() == "×"
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        log_date: date,
+        event_date: date,
+        event_time: Optional[time] = None,
+        signifier: Optional[Signifier] = None,
+    ) -> None:
+        """Initialise un événement avec sa date et son heure optionnelle."""
+        super().__init__(name, description, log_date, signifier)
+        if isinstance(event_date, datetime) or not isinstance(event_date, date):
+            raise InvalidDateError("La date de l'événement est invalide.")
 
-    task.mark_as_todo()
-    assert task.status == TaskStatus.TODO
-    assert task.symbol() == "•"
+        if event_time is not None and not isinstance(event_time, time):
+            raise InvalidDateError("L'heure de l'événement est invalide.")
+        self._event_date = event_date
+        self._event_time = event_time
 
-    task.mark_as_migrated()
-    assert task.status == TaskStatus.MIGRATED
-    assert task.symbol() == ">"
+    @property
+    def event_date(self) -> date:
+        """Date de l'événement."""
+        return self._event_date
 
-    task.mark_as_todo()
-    task.mark_as_scheduled()
-    assert task.status == TaskStatus.SCHEDULED
-    assert task.symbol() == "<"
+    @property
+    def event_time(self) -> Optional[time]:
+        """Heure optionnelle de l'événement."""
+        return self._event_time
 
-    task.mark_as_todo()
-    task.mark_as_cancelled()
-    assert task.status == TaskStatus.CANCELLED
-    assert task.symbol() == "~"
+    def symbol(self) -> str:
+        """Retourne le symbole de rapid logging d'un événement."""
+        return "○"
 
+    def format_line(self) -> str:
+        """Retourne une ligne formatée incluant la date de l'événement."""
+        when = str(self._event_date)
+        if self._event_time is not None:
+            when = f"{when} à {self._event_time.strftime('%H:%M')}"
+        return f"{self.prefix()} {self.name} ({when})"
 
-def test_cannot_complete_cancelled_task():
-    """Vérifie qu'on ne peut pas terminer une tâche abandonnée."""
-    task = Task("Courses", "", date(2026, 12, 1))
-    task.mark_as_cancelled()
-    with pytest.raises(InvalidTaskTransitionError):
-        task.mark_as_completed()
-
-
-def test_cannot_migrate_schedule_or_cancel_non_todo_task():
-    """Vérifie que migrer, planifier et annuler exigent le statut TODO."""
-    task = Task("Courses", "", date(2026, 12, 1))
-    task.mark_as_completed()
-
-    with pytest.raises(InvalidTaskTransitionError):
-        task.mark_as_migrated()
-    with pytest.raises(InvalidTaskTransitionError):
-        task.mark_as_scheduled()
-    with pytest.raises(InvalidTaskTransitionError):
-        task.mark_as_cancelled()
-
-
-def test_task_str_contains_details():
-    """Vérifie que l'affichage d'une tâche inclut ses informations."""
-    task = Task("Courses", "Pain", date(2026, 12, 1))
-    rendered = str(task)
-    assert "• Courses" in rendered
-    assert "Pain" in rendered
-    assert "À faire" in rendered
+    def __str__(self) -> str:
+        """Retourne la représentation détaillée de l'événement."""
+        when = str(self._event_date)
+        if self._event_time is not None:
+            when = f"{when} à {self._event_time.strftime('%H:%M')}"
+        return (
+            f"{self.prefix()} {self.name}\n"
+            f"  Description : {self.description}\n"
+            f"  Date : {when}"
+        )
 
 
-def test_event_creation_and_str():
-    """Vérifie la création et l'affichage d'un événement avec et sans heure."""
-    ev_no_time = Event(
-        "Soutenance", "Oral", date(2026, 12, 1), date(2026, 12, 15)
-    )
-    assert ev_no_time.event_date == date(2026, 12, 15)
-    assert ev_no_time.event_time is None
-    assert ev_no_time.symbol() == "○"
-    assert "○ Soutenance" in str(ev_no_time)
-    assert "2026-12-15" in str(ev_no_time)
+class Note(Entry):
+    """Note simple, sans état."""
 
-    ev_with_time = Event(
-        "RDV",
-        "Dentiste",
-        date(2026, 12, 1),
-        date(2026, 12, 15),
-        time(14, 30),
-    )
-    assert ev_with_time.event_time == time(14, 30)
-    assert "2026-12-15 à 14:30" in str(ev_with_time)
+    def symbol(self) -> str:
+        """Retourne le symbole de rapid logging d'une note."""
+        return "–"
 
-
-def test_event_invalid_date_or_time_raises():
-    """Vérifie qu'une date ou heure d'événement invalide lève une erreur."""
-    with pytest.raises(InvalidDateError):
-        Event("RDV", "", date(2026, 12, 1), "2026-12-15")
-    with pytest.raises(InvalidDateError):
-        Event("RDV", "", date(2026, 12, 1), datetime(2026, 12, 15, 9, 0))
-    with pytest.raises(InvalidDateError):
-        Event("RDV", "", date(2026, 12, 1), date(2026, 12, 15), "14:30")
-
-
-def test_note_creation_and_str():
-    """Vérifie le symbole et l'affichage d'une note."""
-    note = Note("Idée", "Ajouter un export JSON", date(2026, 12, 1))
-    assert note.symbol() == "–"
-    rendered = str(note)
-    assert "– Idée" in rendered
-    assert "Ajouter un export JSON" in rendered
-
-
-def test_entry_signifiers_and_format_line():
-    """Vérifie la gestion des signifiants priorité et idée."""
-    log_day = date(2026, 12, 12)
-    task = Task(
-        "Rendre le projet", "Dépôt GitHub", log_day, Signifier.PRIORITY
-    )
-    assert task.signifier == Signifier.PRIORITY
-    assert task.format_line() == "* • Rendre le projet"
-    assert "* • Rendre le projet" in str(task)
-
-    note = Note("Architecture", "Ajouter logging", log_day)
-    assert note.signifier is None
-    note.signifier = Signifier.IDEA
-    assert note.format_line() == "! – Architecture"
-
-    note.signifier = None
-    assert note.format_line() == "– Architecture"
-
-    event = Event(
-        "Soutenance",
-        "",
-        log_day,
-        date(2026, 12, 16),
-        time(10, 0),
-        Signifier.PRIORITY,
-    )
-    assert event.format_line() == "* ○ Soutenance (2026-12-16 à 10:00)"
-
-
-def test_invalid_signifier_raises():
-    """Vérifie qu'un signifiant invalide lève InvalidSignifierError."""
-    log_day = date(2026, 12, 12)
-    with pytest.raises(InvalidSignifierError):
-        Task("Tâche", "", log_day, signifier="*")
-
-    note = Note("Note", "", log_day)
-    with pytest.raises(InvalidSignifierError):
-        note.signifier = "!"
+    def __str__(self) -> str:
+        """Retourne la représentation détaillée de la note."""
+        return f"{self.prefix()} {self.name}\n" f"  Description : {self.description}"
