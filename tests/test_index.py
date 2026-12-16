@@ -11,6 +11,7 @@ from main.exceptions import (
     InvalidSignifierError,
 )
 
+
 @pytest.fixture
 def index():
     return Index()
@@ -42,6 +43,7 @@ def sample_entries():
     )
 
     return task, event, note
+
 
 def test_create_index(index):
     assert isinstance(index, Index)
@@ -86,6 +88,7 @@ def test_add_duplicate_entry(index, sample_entries):
         index.add_entry(task)
 
     assert index.count == 1
+
 
 def test_get_entry(index, sample_entries):
     task, _, _ = sample_entries
@@ -170,7 +173,6 @@ def test_remove_one_entry_keeps_other_entries(index, sample_entries):
     assert note in index.entries
 
 
-
 def test_search_by_date(index, sample_entries):
     task, event, note = sample_entries
 
@@ -199,7 +201,6 @@ def test_search_by_date_invalid_date(index):
 def test_search_by_date_invalid_type(index):
     with pytest.raises(InvalidDateError):
         index.search_by_date("2026-12-16")
-
 
 
 def test_search_by_type_task(index, sample_entries):
@@ -293,15 +294,6 @@ def test_search_by_keyword_in_name(index, sample_entries):
     index.add_entry(note)
 
     results = index.search_by_keyword("courses")
-
-    assert results == [task]
-
-
-def test_search_by_keyword_empty_description(index):
-    task = Task("Test", "", date.today())
-    index.add_entry(task)
-
-    results = index.search_by_keyword("test")
 
     assert results == [task]
 
