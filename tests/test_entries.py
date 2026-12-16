@@ -360,6 +360,7 @@ def test_event_str():
     assert "Description : Description" in result
     assert "Date : 2026-12-20" in result
 
+
 def test_note_creation():
     note = Note("Idée", "Une nouvelle idée", date.today())
 
@@ -391,6 +392,7 @@ def test_note_with_signifier():
     )
 
     assert str(note).startswith("! – Idée")
+
 
 def test_task_status_values():
     assert TaskStatus.TODO.value == "À faire"
