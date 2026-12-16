@@ -9,14 +9,12 @@ LOG_DIRECTORY = Path(__file__).resolve().parent.parent / "logs"
 
 def setup_logging():
     """Configure les fichiers de journalisation."""
-
     LOG_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
     logger = logging.getLogger("bujo")
     logger.setLevel(logging.DEBUG)
     logger.propagate = False
 
-    
     if logger.handlers:
         return
 
@@ -25,7 +23,6 @@ def setup_logging():
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
-  
     debug_handler = logging.FileHandler(
         LOG_DIRECTORY / "debug.log",
         encoding="utf-8",
@@ -33,7 +30,6 @@ def setup_logging():
     debug_handler.setLevel(logging.DEBUG)
     debug_handler.setFormatter(formatter)
 
-   
     error_handler = logging.FileHandler(
         LOG_DIRECTORY / "error.log",
         encoding="utf-8",
@@ -47,6 +43,5 @@ def setup_logging():
 
 def get_logger(name):
     """Retourne un logger pour un module donné."""
-
     setup_logging()
     return logging.getLogger(f"bujo.{name}")
