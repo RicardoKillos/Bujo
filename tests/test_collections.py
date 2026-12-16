@@ -107,6 +107,7 @@ def test_len_collection():
 
     assert len(collection) == 2
 
+
 def test_create_manager():
     manager = CollectionManager()
 
