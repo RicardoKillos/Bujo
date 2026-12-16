@@ -361,3 +361,28 @@ def test_len_after_add_and_remove(index, sample_entries):
 
     index.remove_entry(task.id)
     assert len(index) == 0
+
+
+def test_search_by_date_range(index, sample_entries):
+    """Vérifie la recherche sur une plage de dates et ses erreurs."""
+    task, event, note = sample_entries
+    index.add_entry(task)
+    index.add_entry(event)
+    index.add_entry(note)
+
+    results = index.search_by_date_range(
+        date(2026, 12, 16), date(2026, 12, 17)
+    )
+    assert len(results) == 3
+
+    only_second_day = index.search_by_date_range(
+        date(2026, 12, 17), date(2026, 12, 20)
+    )
+    assert only_second_day == [note]
+
+    with pytest.raises(InvalidDateError):
+        index.search_by_date_range("2026-12-16", date(2026, 12, 17))
+    with pytest.raises(InvalidDateError):
+        index.search_by_date_range(datetime.now(), date(2026, 12, 17))
+    with pytest.raises(InvalidDateError):
+        index.search_by_date_range(date(2026, 12, 18), date(2026, 12, 16))

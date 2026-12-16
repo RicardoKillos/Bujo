@@ -1,7 +1,8 @@
 """Gestion d'un journal quotidien (Daily Log) du Bullet Journal."""
 
 from datetime import date, datetime
-from typing import Dict, List
+from pathlib import Path
+from typing import Dict, List, Optional, Union
 
 from .entries import Entry, Event, Note, Task, TaskStatus
 from .exceptions import (
@@ -105,6 +106,22 @@ class DailyLog:
         for entry in self._entries.values():
             lines.append(entry.format_line())
         return "\n".join(lines)
+
+    def export_markdown(
+        self, filepath: Optional[Union[str, Path]] = None
+    ) -> str:
+        """Convertit le Daily Log au format Markdown."""
+        header = f"## Daily Log : {self._log_date.isoformat()}"
+        if not self._entries:
+            content = f"{header}\n\n*Aucune entrée.*"
+        else:
+            lines = [header, ""]
+            for entry in self._entries.values():
+                lines.append(f"- {entry.format_line()}")
+            content = "\n".join(lines)
+        if filepath is not None:
+            Path(filepath).write_text(content, encoding="utf-8")
+        return content
 
     def __len__(self) -> int:
         """Renvoie le nombre d'entrées dans le Daily Log."""

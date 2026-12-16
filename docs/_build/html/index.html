@@ -259,6 +259,12 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="main.daily_log.DailyLog.export_markdown">
+<span class="sig-name descname"><span class="pre">export_markdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/main/daily_log.html#DailyLog.export_markdown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.daily_log.DailyLog.export_markdown" title="Link to this definition">¶</a></dt>
+<dd><p>Exporte le Daily Log au format Markdown.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="main.daily_log.DailyLog.get_entry">
 <span class="sig-name descname"><span class="pre">get_entry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#main.entries.Entry" title="main.entries.Entry"><span class="pre">Entry</span></a></span></span><a class="reference internal" href="_modules/main/daily_log.html#DailyLog.get_entry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.daily_log.DailyLog.get_entry" title="Link to this definition">¶</a></dt>
 <dd><p>Récupère une entrée du Daily Log par son identifiant.</p>
@@ -336,6 +342,12 @@
 <dt class="sig sig-object py" id="main.monthly_log.MonthlyLog.daily_logs">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">daily_logs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">date</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#main.daily_log.DailyLog" title="main.daily_log.DailyLog"><span class="pre">DailyLog</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#main.monthly_log.MonthlyLog.daily_logs" title="Link to this definition">¶</a></dt>
 <dd><p>Retourne les journaux quotidiens.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.monthly_log.MonthlyLog.export_markdown">
+<span class="sig-name descname"><span class="pre">export_markdown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/main/monthly_log.html#MonthlyLog.export_markdown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.monthly_log.MonthlyLog.export_markdown" title="Link to this definition">¶</a></dt>
+<dd><p>Exporte le Monthly Log au format Markdown.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -619,6 +631,12 @@
 <dt class="sig sig-object py" id="main.index.Index.search_by_date">
 <span class="sig-name descname"><span class="pre">search_by_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log_date</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#main.entries.Entry" title="main.entries.Entry"><span class="pre">Entry</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/main/index.html#Index.search_by_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.index.Index.search_by_date" title="Link to this definition">¶</a></dt>
 <dd><p>Recherche les entrées indexées pour une date précise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="main.index.Index.search_by_date_range">
+<span class="sig-name descname"><span class="pre">search_by_date_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_date</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_date</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">date</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#main.entries.Entry" title="main.entries.Entry"><span class="pre">Entry</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/main/index.html#Index.search_by_date_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.index.Index.search_by_date_range" title="Link to this definition">¶</a></dt>
+<dd><p>Recherche les entrées entre deux dates incluses.</p>
 </dd></dl>
 
 <dl class="py method">

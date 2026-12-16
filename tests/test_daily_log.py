@@ -1,6 +1,7 @@
 import pytest
 
 from datetime import date, datetime
+from pathlib import Path
 
 from main.daily_log import DailyLog
 from main.entries import Note, Task, Event
@@ -254,3 +255,18 @@ def test_len_daily_log():
     )
 
     assert len(daily_log) == 2
+
+
+def test_export_markdown_daily_log(tmp_path: Path):
+    """Vérifie l'export Markdown d'un DailyLog vide et rempli."""
+    day = date(2026, 12, 16)
+    daily_log = DailyLog(day)
+    assert "*Aucune entrée.*" in daily_log.export_markdown()
+
+    daily_log.add_entry(Note("Idée", "Tester Markdown", day))
+    out_file = tmp_path / "daily.md"
+    md = daily_log.export_markdown(out_file)
+
+    assert "## Daily Log : 2026-12-16" in md
+    assert "- – Idée" in md
+    assert out_file.read_text(encoding="utf-8") == md

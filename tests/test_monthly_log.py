@@ -1,5 +1,6 @@
 import pytest
 from datetime import date, datetime
+from pathlib import Path
 
 from main.monthly_log import MonthlyLog
 from main.daily_log import DailyLog
@@ -518,3 +519,22 @@ def test_len_monthly_log(monthly_log):
     monthly_log.add_daily_log(DailyLog(date(2026, 12, 1)))
 
     assert len(monthly_log) == 1
+
+
+def test_export_markdown_monthly_log(monthly_log, tmp_path: Path):
+    """Vérifie l'export Markdown d'un MonthlyLog vide et rempli."""
+    assert "*Aucun DailyLog.*" in monthly_log.export_markdown()
+
+    monthly_log.add_objective("Boucler le projet")
+    daily = DailyLog(date(2026, 12, 16))
+    daily.add_entry(Task("Exporter en MD", "", date(2026, 12, 16)))
+    monthly_log.add_daily_log(daily)
+
+    out_file = tmp_path / "monthly.md"
+    md = monthly_log.export_markdown(out_file)
+
+    assert "# Monthly Log : 12/2026" in md
+    assert "## Objectifs mensuels" in md
+    assert "- Boucler le projet" in md
+    assert "## Daily Log : 2026-12-16" in md
+    assert out_file.read_text(encoding="utf-8") == md

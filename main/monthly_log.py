@@ -1,7 +1,8 @@
 """Gestion des journaux mensuels du Bullet Journal."""
 
 from datetime import date, datetime
-from typing import Dict, List
+from pathlib import Path
+from typing import Dict, List, Optional, Union
 
 from .daily_log import DailyLog
 from .entries import Entry, Event, Note, Task, TaskStatus
@@ -157,6 +158,27 @@ class MonthlyLog:
         else:
             lines.append("\n(Aucun DailyLog)")
         return "\n".join(lines)
+
+    def export_markdown(
+        self, filepath: Optional[Union[str, Path]] = None
+    ) -> str:
+        """Convertit le Monthly Log au format Markdown."""
+        header = f"# Monthly Log : {self._month:02d}/{self._year}"
+        lines = [header]
+        if self._objectives:
+            lines.append("\n## Objectifs mensuels\n")
+            for objective in self._objectives:
+                lines.append(f"- {objective}")
+        if self._daily_logs:
+            for daily_log in self.list_daily_logs():
+                lines.append("")
+                lines.append(daily_log.export_markdown())
+        else:
+            lines.append("\n*Aucun DailyLog.*")
+        content = "\n".join(lines)
+        if filepath is not None:
+            Path(filepath).write_text(content, encoding="utf-8")
+        return content
 
     def __len__(self) -> int:
         """Retourne le nombre de journaux quotidiens."""

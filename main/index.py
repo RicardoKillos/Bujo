@@ -95,6 +95,31 @@ class Index:
         ids = self._by_date.get(log_date, set())
         return [self._entries[eid] for eid in ids]
 
+    def search_by_date_range(
+        self, start_date: date, end_date: date
+    ) -> List[Entry]:
+        """Recherche les entrées entre deux dates incluses."""
+        if (
+            isinstance(start_date, datetime)
+            or not isinstance(start_date, date)
+            or isinstance(end_date, datetime)
+            or not isinstance(end_date, date)
+        ):
+            raise InvalidDateError(
+                "Les dates de recherche sont invalides."
+            )
+        if start_date > end_date:
+            raise InvalidDateError(
+                "La date de début doit précéder la date de fin."
+            )
+        results: List[Entry] = []
+        for day in sorted(self._by_date):
+            if start_date <= day <= end_date:
+                results.extend(
+                    self._entries[eid] for eid in self._by_date[day]
+                )
+        return results
+
     def search_by_type(self, entry_type: Type[Entry]) -> List[Entry]:
         """Recherche les entrées indexées d'un type donné."""
         if not isinstance(entry_type, type) or not issubclass(
