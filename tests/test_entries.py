@@ -10,10 +10,6 @@ from main.exceptions import (
 )
 
 
-# --------------------------------------------------
-# TESTS DE LA CLASSE ENTRY
-# --------------------------------------------------
-
 def test_entry_is_abstract():
     with pytest.raises(TypeError):
         Entry("Test", "Description", date.today())
@@ -139,10 +135,6 @@ def test_entry_str():
 
     assert str(note) == "– Test\n  Description : Description"
 
-
-# --------------------------------------------------
-# TESTS DE LA CLASSE TASK
-# --------------------------------------------------
 
 def test_task_creation():
     task = Task("Faire les courses", "Acheter du pain", date.today())
@@ -270,10 +262,6 @@ def test_task_str():
     assert "Statut : À faire" in result
 
 
-# --------------------------------------------------
-# TESTS DE LA CLASSE EVENT
-# --------------------------------------------------
-
 def test_event_creation():
     event_date = date(2026, 12, 20)
 
@@ -372,11 +360,6 @@ def test_event_str():
     assert "Description : Description" in result
     assert "Date : 2026-12-20" in result
 
-
-# --------------------------------------------------
-# TESTS DE LA CLASSE NOTE
-# --------------------------------------------------
-
 def test_note_creation():
     note = Note("Idée", "Une nouvelle idée", date.today())
 
@@ -408,11 +391,6 @@ def test_note_with_signifier():
     )
 
     assert str(note).startswith("! – Idée")
-
-
-# --------------------------------------------------
-# TESTS DES ENUMERATIONS
-# --------------------------------------------------
 
 def test_task_status_values():
     assert TaskStatus.TODO.value == "À faire"
