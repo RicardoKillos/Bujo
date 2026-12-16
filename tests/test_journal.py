@@ -51,6 +51,7 @@ def note(today):
     """Retourne une note de test."""
     return Note("Idée", "Créer un nouveau projet", today)
 
+
 def test_journal_initialization(journal):
     """Teste l'initialisation du journal."""
     assert len(journal) == 0
@@ -73,6 +74,7 @@ def test_empty_journal_string(journal):
     """Teste l'affichage d'un journal vide."""
     assert str(journal) == "=== Bullet Journal ===\n(Aucun journal)"
 
+
 def test_validate_date_valid(journal, today):
     """Teste la validation d'une date valide."""
     journal._validate_date(today)
@@ -91,6 +93,7 @@ def test_validate_date_invalid(journal, invalid_date):
     """Teste le rejet des dates invalides."""
     with pytest.raises(InvalidDateError):
         journal._validate_date(invalid_date)
+
 
 def test_add_monthly_log(journal):
     """Teste l'ajout d'un journal mensuel."""
@@ -145,6 +148,7 @@ def test_list_monthly_logs_sorted(journal):
         (2026, 12),
     ]
 
+
 def test_get_daily_log_create(journal, today):
     """Teste la création d'un journal quotidien."""
     daily_log = journal.get_daily_log(today, create=True)
@@ -171,6 +175,7 @@ def test_get_daily_log_existing(journal, today):
     second = journal.get_daily_log(today)
 
     assert first is second
+
 
 def test_add_task(journal, task):
     """Teste l'ajout d'une tâche."""
@@ -226,6 +231,7 @@ def test_get_entry_invalid_id(journal, invalid_id):
     with pytest.raises(EntryNotFoundError):
         journal.get_entry(invalid_id)
 
+
 def test_remove_entry(journal, task):
     """Teste la suppression d'une entrée."""
     journal.add_entry(task)
@@ -253,6 +259,7 @@ def test_remove_scheduled_entry_from_future_log(journal, task):
     journal.remove_entry(task.id)
 
     assert not journal.future_log.contains(task.id)
+
 
 def test_complete_task(journal, task):
     """Teste l'achèvement d'une tâche."""
@@ -296,7 +303,8 @@ def test_complete_cancelled_task(journal, task):
 
     with pytest.raises(InvalidTaskTransitionError):
         journal.complete_task(task.id)
-        
+
+
 def test_migrate_task(journal, task):
     """Teste la migration d'une tâche vers un autre jour."""
     journal.add_entry(task)
@@ -374,6 +382,7 @@ def test_migrate_migrated_task(journal, task):
     assert task.log_date == date(2026, 12, 16)
     assert task.status == TaskStatus.MIGRATED
 
+
 def test_schedule_task(journal, task):
     """Teste la planification d'une tâche."""
     journal.add_entry(task)
@@ -413,6 +422,7 @@ def test_schedule_task_not_found(journal):
     """Teste la planification d'une tâche inexistante."""
     with pytest.raises(EntryNotFoundError):
         journal.schedule_task("inexistant")
+
 
 def test_cancel_task(journal, task):
     """Teste l'annulation d'une tâche."""
@@ -499,6 +509,7 @@ def test_list_pending_tasks(journal, today):
     journal.cancel_task(task3.id)
 
     assert journal.list_pending_tasks() == [task1]
+
 
 def test_create_collection(journal):
     """Teste la création d'une collection."""
