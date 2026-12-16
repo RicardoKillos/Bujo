@@ -4,7 +4,7 @@ Documentation du Bullet Journal (BuJo)
 Bienvenue dans la documentation technique de la bibliothèque Python **Bullet Journal (BuJo)**.
 
 Architecture du package ``main``
--------------------------------
+--------------------------------
 
 .. automodule:: main.entries
    :members:

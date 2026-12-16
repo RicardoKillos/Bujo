@@ -31,7 +31,7 @@ jobs:
         run: pydocstyle main demo.py
 
       - name: Lancer les tests et vérifier la couverture (> 90 %)
-        run: pytest -v --cov=main --cov-fail-under=90
+        run: python -m pytest -v --cov=main --cov-fail-under=90
 
       - name: Générer la documentation Sphinx
         run: sphinx-build -b html docs docs/_build/html
