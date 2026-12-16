@@ -131,12 +131,6 @@ class CollectionManager:
         """Retourne toutes les collections enregistrées."""
         return list(self._collections.values())
 
-    def contains(self, entry_id: str) -> bool:
-        """Vérifie si une entrée est présente dans la collection."""
-        return isinstance(entry_id, str) and entry_id in self._entries
-
     def __len__(self) -> int:
         """Retourne le nombre de collections."""
         return len(self._collections)
-    
-    
