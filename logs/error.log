@@ -490,3 +490,407 @@
 2026-12-16 19:14:34 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
 2026-12-16 19:14:34 - ERROR - InvalidEntryTypeError: L'entrée doit être une instance de Entry.
 2026-12-16 19:14:34 - ERROR - InvalidEntryTypeError: Type d'entrée inconnu : Unknown
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c7172d93-7e13-432c-9d4b-a2ccf0231ca3
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 26534b38-d7c6-44b4-a0cc-7ccf07cffe94
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 26534b38-d7c6-44b4-a0cc-7ccf07cffe94
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : bc390d2f-75ee-447b-b280-70aaad397a18
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : bc390d2f-75ee-447b-b280-70aaad397a18
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : b9b4760a-729f-4614-9ca3-6deb18e15dfe
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : b9b4760a-729f-4614-9ca3-6deb18e15dfe
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:31 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c7172d93-7e13-432c-9d4b-a2ccf0231ca3
+2026-12-16 19:25:42 - ERROR - EmptyNameError: Le nom de la collection ne peut pas être vide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: L'objet ajouté doit être une entrée valide.
+2026-12-16 19:25:42 - ERROR - EntryAlreadyExistsError: Cette entrée figure déjà dans la collection.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune collection trouvée : 12345
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune collection trouvée : 12345
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date du Daily Log est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date du Daily Log est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: L'objet ajouté doit être une entrée du Bullet Journal.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date de l'entrée ne correspond pas au Daily Log.
+2026-12-16 19:25:42 - ERROR - EntryAlreadyExistsError: Une entrée avec l'identifiant 731f3b74-1cef-46f1-9982-8ea692bf32d9 existe déjà.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:25:42 - ERROR - EmptyNameError: Le nom est obligatoire !
+2026-12-16 19:25:42 - ERROR - EmptyNameError: Le nom est obligatoire !
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date du journal est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La nouvelle date est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidSignifierError: Le signifiant doit être un membre de Signifier.
+2026-12-16 19:25:42 - ERROR - InvalidSignifierError: Le signifiant doit être un membre de Signifier.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Impossible de terminer une tâche abandonnée.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être migrée.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être planifiée.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Impossible d'annuler une tâche terminée ou déjà annulée.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Impossible d'annuler une tâche terminée ou déjà annulée.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être migrée.
+2026-12-16 19:25:42 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être planifiée.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date de l'événement est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'heure de l'événement est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: L'entrée doit être une instance de Entry.
+2026-12-16 19:25:42 - ERROR - EntryAlreadyExistsError: Cette entrée existe déjà dans le Future Log.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant identifiant-inexistant.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant identifiant-inexistant.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: L'objet indexé doit être une entrée valide.
+2026-12-16 19:25:42 - ERROR - EntryAlreadyExistsError: Cette entrée est déjà présente dans l'index.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : identifiant-inexistant
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : None
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : identifiant-inexistant
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : None
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date de recherche est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date de recherche est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: Le type d'entrée est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: Le type d'entrée est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidSignifierError: Le signifiant est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: Un objet MonthlyLog est nécessaire.
+2026-12-16 19:25:42 - ERROR - EntryAlreadyExistsError: Ce journal mensuel existe déjà.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun journal mensuel trouvé.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun journal mensuel trouvé.
+2026-12-16 19:25:42 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4099893f-ae16-4019-a761-1bd2c14926b2
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 97faf1c7-8933-4d49-a798-840cf1ea85e5
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : d186998e-1bff-4a4e-96a5-5da8a8e7efac
+2026-12-16 19:25:42 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:42 - ERROR - InvalidEntryTypeError: L'objet doit être une entrée valide.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3b00e22c-c895-4cb0-8a6c-281f4f6aa63f
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryAlreadyExistsError: Cette entrée existe déjà dans le journal.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : identifiant-inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : cc6f57e4-55b0-4605-938d-32ea5e296910
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : cc6f57e4-55b0-4605-938d-32ea5e296910
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : cc6f57e4-55b0-4605-938d-32ea5e296910
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 41f47265-03a1-48a9-b1ca-184351b592d1
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 2d4b69c9-868c-42e0-9d0d-b8bfbe4adb4c
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : fab3d4fb-1d22-4d58-add9-96d10ec213ec
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidEntryTypeError: Seule une tâche peut être terminée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4df76aec-e5a3-44d9-9fe9-4636aed39d4b
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 5eebdcb0-5c5d-4a66-a263-cb9948b3b0d3
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidTaskTransitionError: Impossible de terminer une tâche abandonnée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3be34349-818e-4b8e-83e6-38f8eb190b1f
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3be34349-818e-4b8e-83e6-38f8eb190b1f
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 103e3160-40fe-4ca2-baf4-97041f855fd6
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidDateError: La tâche est déjà dans ce journal quotidien.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : a17b70a2-20e4-47d9-b474-357d664ce287
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 791186c8-649a-4672-acd5-3b7f96181bc2
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidEntryTypeError: Seule une tâche peut être migrée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4db96120-b0fc-46b6-89f7-fc7f4af57192
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidTaskTransitionError: Cette tâche ne peut pas être migrée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 219b09c7-84d9-4adf-8250-f3fb24f0a03f
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidTaskTransitionError: Cette tâche ne peut pas être migrée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 6b9695fe-6fc3-47c7-9abf-1e02e3b39fa4
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e2d83c35-f03c-43fb-851d-29b825548035
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e2d83c35-f03c-43fb-851d-29b825548035
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : cd7b6ccc-802a-4728-879b-f370846bb6de
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 26769009-54ac-4b27-bd99-da11c0bba36a
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 15ed8bc0-43f4-4be2-8ef6-a32d91e6d870
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidDateError: La planification vers une autre date doit passer par migrate_task().
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : eb64d94d-942c-4bfd-aca4-0ee06b4c7b38
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidEntryTypeError: Seule une tâche peut être planifiée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c6845f83-e9f0-46ed-a4d7-374b9b91375c
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 55baf870-7095-4e5b-8d8a-4235c361f790
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidEntryTypeError: Seule une tâche peut être annulée.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 7d7fe9b3-da58-444d-a97b-88bae1d9635d
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 39af4022-a266-4c62-ab55-af287993a900
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : fc33381d-0e7d-47e0-9645-d93fe8783448
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : fc33381d-0e7d-47e0-9645-d93fe8783448
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 50e0fc88-41e6-4b10-9ef2-6de2bd2ef60d
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 50e0fc88-41e6-4b10-9ef2-6de2bd2ef60d
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : b96eb904-3e52-4066-bbaf-03fe594e1880
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : f5eb52e0-6530-4b37-afdf-a51ae1388a39
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : f5eb52e0-6530-4b37-afdf-a51ae1388a39
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : aa7d4225-e666-406e-b149-3fefc5032210
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : aa7d4225-e666-406e-b149-3fefc5032210
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 018bf5bc-4609-408b-9363-8b5f36608ab6
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 5cd5dc81-e8fa-4cd9-b548-1e20ebbfe1b8
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 5cd5dc81-e8fa-4cd9-b548-1e20ebbfe1b8
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 2302d300-2a5c-4150-a54f-c04ec3e554b4
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 2302d300-2a5c-4150-a54f-c04ec3e554b4
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e8aa9fd1-a2e2-4742-8d22-028f6daa7d13
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 9bb5d641-c8b6-4898-a435-28ff815aebd8
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 9bb5d641-c8b6-4898-a435-28ff815aebd8
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 0a5af88f-8779-4893-bf1e-c9e0a51b477c
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 0a5af88f-8779-4893-bf1e-c9e0a51b477c
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 19de8c1d-fcc3-4f1c-bc6e-97be6d821c24
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : b7c1f711-3a0b-4e62-8a4b-3eea88d79293
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : b7c1f711-3a0b-4e62-8a4b-3eea88d79293
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 1fc411c7-9a58-4e79-9e17-7b6057fc28e5
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 1fc411c7-9a58-4e79-9e17-7b6057fc28e5
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune collection trouvée : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune collection trouvée : 22cea7b9-e2e1-4929-b289-892ffa58b477
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : df0c3d9d-2a66-49e8-ae01-e474685c72d2
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 90cbb7ad-881c-47d0-8ac5-29539e0bb0e5
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e07ea32f-14c3-4c21-9091-f53824e7d7e9
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 5d901ff7-2769-4cf5-bde1-abf69f546463
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 5d901ff7-2769-4cf5-bde1-abf69f546463
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c2abeab4-f5e3-443d-ab93-f7bb6d6191dd
+2026-12-16 19:25:43 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:25:43 - ERROR - InvalidEntryTypeError: L'entrée doit être une instance de Entry.
+2026-12-16 19:25:43 - ERROR - InvalidEntryTypeError: Type d'entrée inconnu : Unknown
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 76cfc4ee-8ea4-4d18-8ca8-aa19f8351e1c
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 9baabb90-8f00-4351-a658-77a53c382fa9
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 9baabb90-8f00-4351-a658-77a53c382fa9
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4ca26c06-5b13-4dcb-90be-27b0eeed07e8
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4ca26c06-5b13-4dcb-90be-27b0eeed07e8
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 8f04d02e-f690-4ce3-ae85-b4f39fe83066
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 8f04d02e-f690-4ce3-ae85-b4f39fe83066
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:00 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 76cfc4ee-8ea4-4d18-8ca8-aa19f8351e1c
+2026-12-16 19:26:12 - ERROR - EmptyNameError: Le nom de la collection ne peut pas être vide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: L'objet ajouté doit être une entrée valide.
+2026-12-16 19:26:12 - ERROR - EntryAlreadyExistsError: Cette entrée figure déjà dans la collection.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune collection trouvée : 12345
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune collection trouvée : 12345
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date du Daily Log est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date du Daily Log est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: L'objet ajouté doit être une entrée du Bullet Journal.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date de l'entrée ne correspond pas au Daily Log.
+2026-12-16 19:26:12 - ERROR - EntryAlreadyExistsError: Une entrée avec l'identifiant f9053683-f0a0-41f6-bbf4-c8587e13efd6 existe déjà.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 12345
+2026-12-16 19:26:12 - ERROR - EmptyNameError: Le nom est obligatoire !
+2026-12-16 19:26:12 - ERROR - EmptyNameError: Le nom est obligatoire !
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date du journal est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La nouvelle date est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidSignifierError: Le signifiant doit être un membre de Signifier.
+2026-12-16 19:26:12 - ERROR - InvalidSignifierError: Le signifiant doit être un membre de Signifier.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Impossible de terminer une tâche abandonnée.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être migrée.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être planifiée.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Impossible d'annuler une tâche terminée ou déjà annulée.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Impossible d'annuler une tâche terminée ou déjà annulée.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être migrée.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Seule une tâche à faire peut être planifiée.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date de l'événement est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'heure de l'événement est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: L'entrée doit être une instance de Entry.
+2026-12-16 19:26:12 - ERROR - EntryAlreadyExistsError: Cette entrée existe déjà dans le Future Log.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant identifiant-inexistant.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant identifiant-inexistant.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: Le mois doit être un entier.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: L'année ou le mois est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: L'objet indexé doit être une entrée valide.
+2026-12-16 19:26:12 - ERROR - EntryAlreadyExistsError: Cette entrée est déjà présente dans l'index.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : identifiant-inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : None
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : identifiant-inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée indexée avec l'identifiant : None
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date de recherche est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date de recherche est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Le type d'entrée est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Le type d'entrée est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidSignifierError: Le signifiant est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Un objet MonthlyLog est nécessaire.
+2026-12-16 19:26:12 - ERROR - EntryAlreadyExistsError: Ce journal mensuel existe déjà.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun journal mensuel trouvé.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun journal mensuel trouvé.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 9b83b94f-1fec-4bc1-9f61-749de81db20d
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4b5fed04-d85f-4825-95f1-80fa080d74dd
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 2e90f2f1-c5f5-4716-a1b7-e5b76a93b930
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: L'objet doit être une entrée valide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : f16515f3-09f7-49a4-8353-929a5e163515
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryAlreadyExistsError: Cette entrée existe déjà dans le journal.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : identifiant-inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: L'identifiant fourni est invalide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 152794b7-e63d-4445-a87c-0530fac43f89
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 152794b7-e63d-4445-a87c-0530fac43f89
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 152794b7-e63d-4445-a87c-0530fac43f89
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3488ee3e-861d-4587-9411-9a4a95ea9fe6
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 348e45ee-50c5-4a1e-bf96-98ecb8140cb3
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3479b24a-7131-4994-9908-f2739f1e1285
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Seule une tâche peut être terminée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 109110ed-99cb-4766-a433-7cf9d45ea2da
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : f6a5c005-8539-4c5e-810a-ca7b3b239ad0
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Impossible de terminer une tâche abandonnée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e1bbea91-0356-4949-aefb-a5e4f02d1bec
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e1bbea91-0356-4949-aefb-a5e4f02d1bec
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 31ceef30-8a0e-4567-b062-c36cf66dd8bd
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La tâche est déjà dans ce journal quotidien.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : ace67eae-d2aa-4e78-a4e9-92028c69508f
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La date fournie est invalide.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : d3330ac4-b473-48bb-af6c-65735c751316
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Seule une tâche peut être migrée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : ba02c036-d74e-47f2-9433-fc08916f20eb
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Cette tâche ne peut pas être migrée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 875ad4f6-c64f-4a94-a013-cf347ebf6025
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidTaskTransitionError: Cette tâche ne peut pas être migrée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 6554bcab-e414-4567-9a91-a5fa38fc02c0
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 00534a8f-decc-446b-8b70-91b68d3edeb9
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 00534a8f-decc-446b-8b70-91b68d3edeb9
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 99cd8ef0-b0a7-47fb-bb17-4f88e3b22f24
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 4484bf21-ed4a-4b3b-a908-85caccfbcb5b
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : ae287ec6-3a4d-41c3-9a27-df35342b12e7
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidDateError: La planification vers une autre date doit passer par migrate_task().
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 054a6288-6c7b-4e93-9a31-9f9b90986845
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Seule une tâche peut être planifiée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 49bdc56c-11c2-47ae-8f4a-76933846d7ce
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 9ce35f13-7ab9-4561-9049-bc756a1e121b
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Seule une tâche peut être annulée.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c89f1dbc-082f-4499-835f-2c56b71c2d91
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : e95ce419-a023-43f9-9c05-70710a4f7264
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 25ec503c-0415-4c97-969f-1af0f7696a10
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 25ec503c-0415-4c97-969f-1af0f7696a10
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 471005fa-d0d4-4843-93fe-526610128c4f
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 471005fa-d0d4-4843-93fe-526610128c4f
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 6d66a611-9c14-43f9-a8be-ff9ce5c173f0
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 84ed86c5-45a0-4461-b018-7a79612a1ba8
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 84ed86c5-45a0-4461-b018-7a79612a1ba8
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : aa7500b2-be12-4990-a139-f72db3f74483
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : aa7500b2-be12-4990-a139-f72db3f74483
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 7077c51f-2c58-46e1-bc2d-5b4b4b39c510
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 2f232b97-313a-4e88-bf2c-98f24c31b4c8
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 2f232b97-313a-4e88-bf2c-98f24c31b4c8
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : ca588b03-f335-4085-9392-739cd32b29fa
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : ca588b03-f335-4085-9392-739cd32b29fa
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 1d752129-5a35-4f21-a6fa-3e0db14e601c
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3043dde7-3a32-4c6b-a176-39af798d7002
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 3043dde7-3a32-4c6b-a176-39af798d7002
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : be0ba999-5f70-4509-a7fd-90435465b3f4
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : be0ba999-5f70-4509-a7fd-90435465b3f4
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c6adee21-18c6-4424-a52f-12a640363090
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 0e246396-4121-4ed9-86ec-b6047cf89812
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 0e246396-4121-4ed9-86ec-b6047cf89812
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 556b4397-ee67-4910-b65c-3ddad3f14f3c
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 556b4397-ee67-4910-b65c-3ddad3f14f3c
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune collection trouvée : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune collection trouvée : d4dd86cf-1479-40d0-aacc-210b57afbcfa
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 5a77fea7-c23d-4641-9503-5c4a2cdfd35f
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 42127102-830d-4302-9dc0-c5a24ca7bb38
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : inexistant
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : c2d77be3-c825-433c-a6c7-8a1c6573ebfd
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 43b29195-7648-4399-b8e0-74a25539a8bf
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : 43b29195-7648-4399-b8e0-74a25539a8bf
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucune entrée trouvée avec l'identifiant : a19e8315-2e33-4638-ac75-b06a581c2ac7
+2026-12-16 19:26:12 - ERROR - EntryNotFoundError: Aucun DailyLog n'existe pour cette date.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: L'entrée doit être une instance de Entry.
+2026-12-16 19:26:12 - ERROR - InvalidEntryTypeError: Type d'entrée inconnu : Unknown
