@@ -24,7 +24,6 @@ class Journal:
     def __init__(self) -> None:
         """Initialise un journal vide."""
         self.logger = get_logger("journal")
-        
         self._monthly_logs: Dict[Tuple[int, int], MonthlyLog] = {}
         self._index = Index()
         self._collection_manager = CollectionManager()
@@ -146,7 +145,6 @@ class Journal:
             raise
         if self._future_log.contains(entry_id):
             self._future_log.remove_entry(entry_id)
-        
         self.logger.debug("Entrée supprimée : %s", entry_id)
 
     def complete_task(self, entry_id: str) -> None:
@@ -157,8 +155,8 @@ class Journal:
         entry.mark_as_completed()
         if self._future_log.contains(entry_id):
             self._future_log.remove_entry(entry_id)
-        
         self.logger.debug("Tâche terminée : %s", entry_id)
+
     def migrate_task(
         self,
         entry_id: str,
@@ -239,8 +237,12 @@ class Journal:
             if future_removed:
                 self._future_log.add_entry(entry)
             raise
-            
-            self.logger.debug("Tâche migrée : %s vers le %s", entry_id, new_date)
+            self.logger.debug(
+                "Tâche migrée : %s vers le %s",
+                entry_id,
+                new_date
+            )
+
     def schedule_task(
         self,
         entry_id: str,
@@ -259,8 +261,8 @@ class Journal:
                 )
         entry.mark_as_scheduled()
         self._future_log.add_entry(entry)
-        
         self.logger.debug("Tâche programmée : %s", entry_id)
+
     def cancel_task(self, entry_id: str) -> None:
         """Annule une tâche."""
         entry = self.get_entry(entry_id)
@@ -269,8 +271,8 @@ class Journal:
         entry.mark_as_cancelled()
         if self._future_log.contains(entry_id):
             self._future_log.remove_entry(entry_id)
-        
         self.logger.debug("Tâche annulée : %s", entry_id)
+
     def list_entries(self) -> List[Entry]:
         """Retourne toutes les entrées du journal."""
         entries: List[Entry] = []
