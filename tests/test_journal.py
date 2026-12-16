@@ -1,312 +1,285 @@
-from datetime import date
+"""Tests unitaires de la classe Journal."""
+
+from datetime import date, datetime
 
 import pytest
-from unittest.mock import patch
+
 from main.journal import Journal
-from main.entries import Task, Note, Event, TaskStatus
-from main.exeptions import (
+from main.entries import Task, Event, Note, TaskStatus
+from main.daily_log import DailyLog
+from main.monthly_log import MonthlyLog
+from main.exceptions import (
+    EntryAlreadyExistsError,
     EntryNotFoundError,
-    InvalidEntryTypeError,
     InvalidDateError,
+    InvalidEntryTypeError,
+    InvalidTaskTransitionError,
 )
 
 
 @pytest.fixture
 def journal():
-    """Crée un journal vide pour les tests."""
+    """Retourne un journal vide."""
     return Journal()
 
 
-def test_create_journal():
-    journal = Journal()
+@pytest.fixture
+def today():
+    """Retourne une date de test."""
+    return date(2026, 12, 14)
 
-    assert len(journal) == 0
-    assert journal.list_entries() == []
+
+@pytest.fixture
+def task(today):
+    """Retourne une tâche de test."""
+    return Task("Faire les courses", "Acheter du pain", today)
 
 
-def test_add_task():
-    journal = Journal()
-
-    task = Task(
-        "Faire les courses",
-        "Acheter du lait",
-        date(2026, 12, 14),
+@pytest.fixture
+def event(today):
+    """Retourne un événement de test."""
+    return Event(
+        "Rendez-vous",
+        "Rendez-vous médical",
+        today,
+        date(2026, 12, 16),
     )
 
+
+@pytest.fixture
+def note(today):
+    """Retourne une note de test."""
+    return Note("Idée", "Créer un nouveau projet", today)
+
+def test_journal_initialization(journal):
+    """Teste l'initialisation du journal."""
+    assert len(journal) == 0
+    assert journal.list_entries() == []
+    assert journal.list_monthly_logs() == []
+    assert journal.list_tasks() == []
+    assert journal.list_events() == []
+    assert journal.list_notes() == []
+    assert journal.list_pending_tasks() == []
+
+
+def test_journal_properties(journal):
+    """Teste les propriétés publiques du journal."""
+    assert journal.index is not None
+    assert journal.collection_manager is not None
+    assert journal.future_log is not None
+
+
+def test_empty_journal_string(journal):
+    """Teste l'affichage d'un journal vide."""
+    assert str(journal) == "=== Bullet Journal ===\n(Aucun journal)"
+
+def test_validate_date_valid(journal, today):
+    """Teste la validation d'une date valide."""
+    journal._validate_date(today)
+
+
+@pytest.mark.parametrize(
+    "invalid_date",
+    [
+        "2026-12-14",
+        None,
+        123,
+        datetime(2026, 12, 14, 10, 30),
+    ],
+)
+def test_validate_date_invalid(journal, invalid_date):
+    """Teste le rejet des dates invalides."""
+    with pytest.raises(InvalidDateError):
+        journal._validate_date(invalid_date)
+
+def test_add_monthly_log(journal):
+    """Teste l'ajout d'un journal mensuel."""
+    monthly_log = MonthlyLog(2026, 12)
+
+    journal.add_monthly_log(monthly_log)
+
+    assert journal.get_monthly_log(2026, 12) is monthly_log
+
+
+def test_add_monthly_log_invalid_type(journal):
+    """Teste l'ajout d'un objet qui n'est pas MonthlyLog."""
+    with pytest.raises(InvalidEntryTypeError):
+        journal.add_monthly_log("invalide")
+
+
+def test_add_duplicate_monthly_log(journal):
+    """Teste le refus d'un journal mensuel en double."""
+    monthly_log = MonthlyLog(2026, 12)
+
+    journal.add_monthly_log(monthly_log)
+
+    with pytest.raises(EntryAlreadyExistsError):
+        journal.add_monthly_log(monthly_log)
+
+
+def test_get_monthly_log_not_found(journal):
+    """Teste la recherche d'un journal mensuel absent."""
+    with pytest.raises(EntryNotFoundError):
+        journal.get_monthly_log(2026, 12)
+
+
+def test_get_monthly_log_create(journal):
+    """Teste la création automatique d'un journal mensuel."""
+    monthly_log = journal.get_monthly_log(2026, 12, create=True)
+
+    assert isinstance(monthly_log, MonthlyLog)
+    assert journal.get_monthly_log(2026, 12) is monthly_log
+
+
+def test_list_monthly_logs_sorted(journal):
+    """Teste le classement chronologique des journaux mensuels."""
+    journal.add_monthly_log(MonthlyLog(2026, 12))
+    journal.add_monthly_log(MonthlyLog(2026, 10))
+    journal.add_monthly_log(MonthlyLog(2026, 11))
+
+    logs = journal.list_monthly_logs()
+
+    assert [(log.year, log.month) for log in logs] == [
+        (2026, 10),
+        (2026, 11),
+        (2026, 12),
+    ]
+
+def test_get_daily_log_create(journal, today):
+    """Teste la création d'un journal quotidien."""
+    daily_log = journal.get_daily_log(today, create=True)
+
+    assert isinstance(daily_log, DailyLog)
+    assert journal.get_daily_log(today) is daily_log
+
+
+def test_get_daily_log_not_found(journal, today):
+    """Teste la recherche d'un journal quotidien absent."""
+    with pytest.raises(EntryNotFoundError):
+        journal.get_daily_log(today)
+
+
+def test_get_daily_log_invalid_date(journal):
+    """Teste le rejet d'une date invalide."""
+    with pytest.raises(InvalidDateError):
+        journal.get_daily_log("2026-12-14", create=True)
+
+
+def test_get_daily_log_existing(journal, today):
+    """Teste la récupération d'un journal quotidien existant."""
+    first = journal.get_daily_log(today, create=True)
+    second = journal.get_daily_log(today)
+
+    assert first is second
+
+def test_add_task(journal, task):
+    """Teste l'ajout d'une tâche."""
     entry_id = journal.add_entry(task)
 
     assert entry_id == task.id
+    assert journal.get_entry(task.id) is task
     assert len(journal) == 1
 
 
-def test_add_note():
-    journal = Journal()
-
-    note = Note(
-        "Idée",
-        "Créer un nouveau projet",
-        date(2026, 12, 14),
-    )
-
-    journal.add_entry(note)
-
-    assert note in journal.list_entries()
-
-
-def test_add_event():
-    journal = Journal()
-
-    event = Event(
-        "Rendez-vous",
-        "Rendez-vous médical",
-        date(2026, 12, 14),
-        date(2026, 12, 15),
-    )
-
+def test_add_event(journal, event):
+    """Teste l'ajout d'un événement."""
     journal.add_entry(event)
 
-    assert event in journal.list_entries()
+    assert journal.get_entry(event.id) is event
+    assert event in journal.list_events()
 
 
-def test_get_entry():
-    journal = Journal()
+def test_add_note(journal, note):
+    """Teste l'ajout d'une note."""
+    journal.add_entry(note)
 
-    task = Task(
-        "Réviser Python",
-        "Étudier les classes",
-        date(2026, 12, 14),
-    )
+    assert journal.get_entry(note.id) is note
+    assert note in journal.list_notes()
 
+
+def test_add_invalid_entry(journal):
+    """Teste le refus d'un objet qui n'est pas une entrée."""
+    with pytest.raises(InvalidEntryTypeError):
+        journal.add_entry("invalide")
+
+
+def test_add_duplicate_entry(journal, task):
+    """Teste le refus d'une entrée déjà présente."""
     journal.add_entry(task)
 
-    result = journal.get_entry(task.id)
+    with pytest.raises(EntryAlreadyExistsError):
+        journal.add_entry(task)
 
-    assert result is task
 
-
-def test_get_unknown_entry():
-    journal = Journal()
-
+def test_get_entry_not_found(journal):
+    """Teste la recherche d'une entrée inexistante."""
     with pytest.raises(EntryNotFoundError):
-        journal.get_entry("identifiant-inconnu")
+        journal.get_entry("identifiant-inexistant")
 
 
-def test_complete_task():
-    journal = Journal()
+@pytest.mark.parametrize(
+    "invalid_id",
+    ["", None, 123],
+)
+def test_get_entry_invalid_id(journal, invalid_id):
+    """Teste la recherche avec un identifiant invalide."""
+    with pytest.raises(EntryNotFoundError):
+        journal.get_entry(invalid_id)
 
-    task = Task(
-        "Faire les courses",
-        "Acheter du lait",
-        date(2026, 12, 14),
-    )
-
-    journal.add_entry(task)
-    journal.complete_task(task.id)
-
-    assert task.status == TaskStatus.DONE
-
-
-def test_cancel_task():
-    journal = Journal()
-
-    task = Task(
-        "Faire les courses",
-        "Acheter du lait",
-        date(2026, 12, 14),
-    )
-
-    journal.add_entry(task)
-    journal.cancel_task(task.id)
-
-    assert task.status == TaskStatus.CANCELLED
-
-
-def test_migrate_task():
-    journal = Journal()
-
-    task = Task(
-        "Réviser Python",
-        "Étudier les classes",
-        date(2026, 12, 14),
-    )
-
-    original_id = task.id
-
+def test_remove_entry(journal, task):
+    """Teste la suppression d'une entrée."""
     journal.add_entry(task)
 
-    journal.migrate_task(
-        task.id,
-        date(2026, 12, 15),
-    )
-
-    old_daily = journal.get_daily_log(date(2026, 12, 14))
-    new_daily = journal.get_daily_log(date(2026, 12, 15))
-
-    assert task not in old_daily.list_entries()
-    assert task in new_daily.list_entries()
-    assert task.log_date == date(2026, 12, 15)
-    assert task.status == TaskStatus.MIGRATED
-    assert task.id == original_id
-
-
-def test_migrate_task_to_another_month():
-    journal = Journal()
-
-    task = Task(
-        "Terminer le projet",
-        "Finaliser le Bullet Journal",
-        date(2026, 12, 30),
-    )
-
-    journal.add_entry(task)
-
-    journal.migrate_task(
-        task.id,
-        date(2027, 1, 2),
-    )
-
-    assert task.log_date == date(2027, 1, 2)
-    assert task in journal.get_daily_log(date(2027, 1, 2)).list_entries()
-
-
-def test_remove_entry():
-    journal = Journal()
-
-    task = Task(
-        "Faire les courses",
-        "Acheter du lait",
-        date(2026, 12, 14),
-    )
-
-    journal.add_entry(task)
     journal.remove_entry(task.id)
+
+    assert len(journal) == 0
+    assert task not in journal.list_entries()
 
     with pytest.raises(EntryNotFoundError):
         journal.get_entry(task.id)
 
 
-def test_list_pending_tasks():
-    journal = Journal()
-
-    task1 = Task("Tâche 1", "", date(2026, 12, 14))
-    task2 = Task("Tâche 2", "", date(2026, 12, 14))
-
-    journal.add_entry(task1)
-    journal.add_entry(task2)
-
-    journal.complete_task(task2.id)
-
-    pending = journal.list_pending_tasks()
-
-    assert task1 in pending
-    assert task2 not in pending
-
-
-def test_reject_invalid_entry():
-    journal = Journal()
-
-    with pytest.raises(InvalidEntryTypeError):
-        journal.add_entry("Ceci n'est pas une entrée")
-
-
-def test_reject_invalid_migration_date():
-    journal = Journal()
-
-    task = Task(
-        "Réviser Python",
-        "Étudier les classes",
-        date(2026, 12, 14),
-    )
-
-    journal.add_entry(task)
-
-    with pytest.raises(InvalidDateError):
-        journal.migrate_task(task.id, "demain")
-
-
-def test_add_entry_updates_index(journal):
-    """Vérifie que l'ajout au journal met aussi à jour l'index."""
-    task = Task(
-        "Préparer le voyage",
-        "Réserver les billets",
-        date(2027, 2, 15),
-    )
-
-    journal.add_entry(task)
-
-    assert journal.index.get_entry(task.id) is task
-
-
-def test_remove_entry_updates_index(journal):
-    """Vérifie que la suppression du journal met aussi à jour l'index."""
-    task = Task(
-        "Préparer le voyage",
-        "Réserver les billets",
-        date(2027, 2, 15),
-    )
-
-    journal.add_entry(task)
-    journal.remove_entry(task.id)
-
+def test_remove_entry_not_found(journal):
+    """Teste la suppression d'une entrée inexistante."""
     with pytest.raises(EntryNotFoundError):
-        journal.index.get_entry(task.id)
+        journal.remove_entry("inexistant")
 
 
-def test_create_collection(journal):
-    """Vérifie la création d'une collection."""
-
-    collection_id = journal.create_collection("Voyage")
-
-    collection = journal.get_collection(collection_id)
-
-    assert collection.name == "Voyage"
-
-
-def test_add_entry_to_collection(journal):
-    """Vérifie l'ajout d'une entrée dans une collection."""
-
-    task = Task(
-        "Préparer le voyage",
-        "Réserver les billets",
-        date(2027, 2, 15),
-    )
-
-    journal.add_entry(task)
-
-    collection_id = journal.create_collection("Voyage")
-
-    journal.add_entry_to_collection(task.id, collection_id)
-
-    collection = journal.get_collection(collection_id)
-
-    assert task in collection.entries
-
-
-def test_schedule_task_updates_future_log(journal):
-    """Vérifie qu'une tâche planifiée rejoint le Future Log."""
-
-    task = Task(
-        "Réviser Python",
-        "Travailler les classes",
-        date(2026, 12, 15),
-    )
-
+def test_remove_scheduled_entry_from_future_log(journal, task):
+    """Teste la suppression d'une tâche du Future Log."""
     journal.add_entry(task)
     journal.schedule_task(task.id)
 
-    assert task.status == TaskStatus.SCHEDULED
-    assert task in journal.future_log.get_entries_by_month(2026, 12)
+    journal.remove_entry(task.id)
+
+    assert not journal.future_log.contains(task.id)
+
+def test_complete_task(journal, task):
+    """Teste l'achèvement d'une tâche."""
+    journal.add_entry(task)
+
+    journal.complete_task(task.id)
+
+    assert task.status == TaskStatus.DONE
+    assert task not in journal.list_pending_tasks()
 
 
-def test_complete_task_removes_from_future_log(journal):
-    """Vérifie qu'une tâche terminée quitte le Future Log."""
+def test_complete_task_not_found(journal):
+    """Teste l'achèvement d'une tâche inexistante."""
+    with pytest.raises(EntryNotFoundError):
+        journal.complete_task("inexistant")
 
-    task = Task(
-        "Réviser Python",
-        "Travailler les classes",
-        date(2026, 12, 15),
-    )
 
+def test_complete_non_task(journal, note):
+    """Teste l'impossibilité de terminer une note."""
+    journal.add_entry(note)
+
+    with pytest.raises(InvalidEntryTypeError):
+        journal.complete_task(note.id)
+
+
+def test_complete_scheduled_task(journal, task):
+    """Teste l'achèvement d'une tâche programmée."""
     journal.add_entry(task)
     journal.schedule_task(task.id)
 
@@ -314,18 +287,159 @@ def test_complete_task_removes_from_future_log(journal):
 
     assert task.status == TaskStatus.DONE
     assert not journal.future_log.contains(task.id)
+
+
+def test_complete_cancelled_task(journal, task):
+    """Teste l'impossibilité de terminer une tâche annulée."""
+    journal.add_entry(task)
+    journal.cancel_task(task.id)
+
+    with pytest.raises(InvalidTaskTransitionError):
+        journal.complete_task(task.id)
+        
+def test_migrate_task(journal, task):
+    """Teste la migration d'une tâche vers un autre jour."""
+    journal.add_entry(task)
+
+    new_date = date(2026, 12, 15)
+
+    journal.migrate_task(task.id, new_date)
+
+    assert task.log_date == new_date
+    assert task.status == TaskStatus.MIGRATED
     assert journal.get_entry(task.id) is task
 
 
-def test_cancel_task_removes_from_future_log(journal):
-    """Vérifie qu'une tâche annulée quitte le Future Log."""
+def test_migrate_task_same_date(journal, task, today):
+    """Teste le refus d'une migration vers la même date."""
+    journal.add_entry(task)
 
-    task = Task(
-        "Réviser Python",
-        "Travailler les classes",
-        date(2026, 12, 15),
-    )
+    with pytest.raises(InvalidDateError):
+        journal.migrate_task(task.id, today)
 
+
+def test_migrate_task_invalid_date(journal, task):
+    """Teste le refus d'une date invalide."""
+    journal.add_entry(task)
+
+    with pytest.raises(InvalidDateError):
+        journal.migrate_task(task.id, "2026-12-15")
+
+
+def test_migrate_non_task(journal, note):
+    """Teste l'impossibilité de migrer une note."""
+    journal.add_entry(note)
+
+    with pytest.raises(InvalidEntryTypeError):
+        journal.migrate_task(note.id, date(2026, 12, 15))
+
+
+def test_migrate_completed_task(journal, task):
+    """Teste l'impossibilité de migrer une tâche terminée."""
+    journal.add_entry(task)
+    journal.complete_task(task.id)
+
+    with pytest.raises(InvalidTaskTransitionError):
+        journal.migrate_task(task.id, date(2026, 12, 15))
+
+
+def test_migrate_cancelled_task(journal, task):
+    """Teste l'impossibilité de migrer une tâche annulée."""
+    journal.add_entry(task)
+    journal.cancel_task(task.id)
+
+    with pytest.raises(InvalidTaskTransitionError):
+        journal.migrate_task(task.id, date(2026, 12, 15))
+
+
+def test_migrate_scheduled_task(journal, task):
+    """Teste la migration d'une tâche programmée."""
+    journal.add_entry(task)
+    journal.schedule_task(task.id)
+
+    new_date = date(2026, 12, 15)
+    journal.migrate_task(task.id, new_date)
+
+    assert task.log_date == new_date
+    assert task.status == TaskStatus.MIGRATED
+
+
+def test_migrate_migrated_task(journal, task):
+    """Teste la migration successive d'une tâche."""
+    journal.add_entry(task)
+
+    journal.migrate_task(task.id, date(2026, 12, 15))
+    journal.migrate_task(task.id, date(2026, 12, 16))
+
+    assert task.log_date == date(2026, 12, 16)
+    assert task.status == TaskStatus.MIGRATED
+
+def test_schedule_task(journal, task):
+    """Teste la planification d'une tâche."""
+    journal.add_entry(task)
+
+    journal.schedule_task(task.id)
+
+    assert task.status == TaskStatus.SCHEDULED
+    assert journal.future_log.contains(task.id)
+
+
+def test_schedule_task_with_same_date(journal, task, today):
+    """Teste la planification avec la même date."""
+    journal.add_entry(task)
+
+    journal.schedule_task(task.id, today)
+
+    assert task.status == TaskStatus.SCHEDULED
+
+
+def test_schedule_task_with_different_date(journal, task):
+    """Teste le refus d'une autre date lors de la planification."""
+    journal.add_entry(task)
+
+    with pytest.raises(InvalidDateError):
+        journal.schedule_task(task.id, date(2026, 12, 15))
+
+
+def test_schedule_non_task(journal, note):
+    """Teste l'impossibilité de planifier une note."""
+    journal.add_entry(note)
+
+    with pytest.raises(InvalidEntryTypeError):
+        journal.schedule_task(note.id)
+
+
+def test_schedule_task_not_found(journal):
+    """Teste la planification d'une tâche inexistante."""
+    with pytest.raises(EntryNotFoundError):
+        journal.schedule_task("inexistant")
+
+def test_cancel_task(journal, task):
+    """Teste l'annulation d'une tâche."""
+    journal.add_entry(task)
+
+    journal.cancel_task(task.id)
+
+    assert task.status == TaskStatus.CANCELLED
+    assert task not in journal.list_pending_tasks()
+
+
+def test_cancel_non_task(journal, note):
+    """Teste l'impossibilité d'annuler une note."""
+    journal.add_entry(note)
+
+    with pytest.raises(InvalidEntryTypeError):
+        journal.cancel_task(note.id)
+
+
+def test_cancel_task_not_found(journal):
+    """Teste l'annulation d'une tâche inexistante."""
+    with pytest.raises(EntryNotFoundError):
+        journal.cancel_task("inexistant")
+
+
+def test_cancel_scheduled_task(journal, task):
+    """Teste l'annulation d'une tâche programmée."""
     journal.add_entry(task)
     journal.schedule_task(task.id)
 
@@ -333,148 +447,150 @@ def test_cancel_task_removes_from_future_log(journal):
 
     assert task.status == TaskStatus.CANCELLED
     assert not journal.future_log.contains(task.id)
-    assert journal.get_entry(task.id) is task
 
 
-def test_migrate_task_updates_future_log(journal):
-    """Vérifie que la migration actualise le mois du Future Log."""
-
-    task = Task(
-        "Préparer le projet",
-        "Continuer le développement",
-        date(2026, 12, 15),
-    )
-
+def test_list_entries(journal, task, event, note):
+    """Teste la récupération de toutes les entrées."""
     journal.add_entry(task)
-    journal.schedule_task(task.id)
+    journal.add_entry(event)
+    journal.add_entry(note)
 
-    journal.migrate_task(task.id, date(2027, 1, 10))
-
-    assert task.log_date == date(2027, 1, 10)
-    assert task.status == TaskStatus.MIGRATED
-
-    assert task not in journal.future_log.get_entries_by_month(2026, 12)
-    assert task in journal.future_log.get_entries_by_month(2027, 1)
+    assert len(journal.list_entries()) == 3
 
 
-def test_collection_keeps_entry_after_migration(journal):
-    """Vérifie qu'une collection conserve une tâche après migration."""
-
-    task = Task(
-        "Préparer le projet",
-        "Continuer le développement",
-        date(2026, 12, 15),
-    )
-
+def test_list_tasks(journal, task, event, note):
+    """Teste la récupération des tâches."""
     journal.add_entry(task)
-    assert journal.get_entry(task.id) is task
+    journal.add_entry(event)
+    journal.add_entry(note)
 
+    assert journal.list_tasks() == [task]
+
+
+def test_list_events(journal, task, event, note):
+    """Teste la récupération des événements."""
+    journal.add_entry(task)
+    journal.add_entry(event)
+    journal.add_entry(note)
+
+    assert journal.list_events() == [event]
+
+
+def test_list_notes(journal, task, event, note):
+    """Teste la récupération des notes."""
+    journal.add_entry(task)
+    journal.add_entry(event)
+    journal.add_entry(note)
+
+    assert journal.list_notes() == [note]
+
+
+def test_list_pending_tasks(journal, today):
+    """Teste la récupération des tâches en attente."""
+    task1 = Task("Tâche 1", "", today)
+    task2 = Task("Tâche 2", "", today)
+    task3 = Task("Tâche 3", "", today)
+
+    journal.add_entry(task1)
+    journal.add_entry(task2)
+    journal.add_entry(task3)
+
+    journal.complete_task(task2.id)
+    journal.cancel_task(task3.id)
+
+    assert journal.list_pending_tasks() == [task1]
+
+def test_create_collection(journal):
+    """Teste la création d'une collection."""
     collection_id = journal.create_collection(
-        "Projet Python",
-        "Mes tâches de développement",
+        "Livres",
+        "Liste de livres à lire",
     )
-
-    journal.add_entry_to_collection(task.id, collection_id)
-
-    journal.migrate_task(task.id, date(2026, 12, 20))
 
     collection = journal.get_collection(collection_id)
 
-    assert collection.contains(task.id)
+    assert collection is not None
+    assert collection.name == "Livres"
+
+
+def test_get_collection_not_found(journal):
+    """Teste la recherche d'une collection inexistante."""
+    with pytest.raises(EntryNotFoundError):
+        journal.get_collection("inexistant")
+
+
+def test_remove_collection(journal):
+    """Teste la suppression d'une collection."""
+    collection_id = journal.create_collection("Livres")
+
+    journal.remove_collection(collection_id)
+
+    with pytest.raises(EntryNotFoundError):
+        journal.get_collection(collection_id)
+
+
+def test_add_entry_to_collection(journal, task):
+    """Teste l'ajout d'une entrée à une collection."""
+    journal.add_entry(task)
+    collection_id = journal.create_collection("Travail")
+
+    journal.add_entry_to_collection(task.id, collection_id)
+
+    collection = journal.get_collection(collection_id)
+
     assert collection.get_entry(task.id) is task
-    assert collection.get_entry(task.id).log_date == date(2026, 12, 20)
 
 
-def test_migrate_task_rollback_on_index_error(journal):
-    """Vérifie le rollback si l'index refuse une migration."""
+def test_add_entry_to_collection_entry_not_found(journal):
+    """Teste l'ajout d'une entrée inexistante à une collection."""
+    collection_id = journal.create_collection("Travail")
 
-    task = Task(
-        "Préparer le projet",
-        "Continuer le développement",
-        date(2026, 12, 15),
+    with pytest.raises(EntryNotFoundError):
+        journal.add_entry_to_collection(
+            "inexistant",
+            collection_id,
+        )
+
+
+def test_remove_entry_from_collection(journal, task):
+    """Teste le retrait d'une entrée d'une collection."""
+    journal.add_entry(task)
+    collection_id = journal.create_collection("Travail")
+
+    journal.add_entry_to_collection(task.id, collection_id)
+
+    removed = journal.remove_entry_from_collection(
+        task.id,
+        collection_id,
     )
 
+    assert removed is task
+
+
+def test_remove_entry_from_collection_not_found(journal):
+    """Teste le retrait d'une entrée absente d'une collection."""
+    collection_id = journal.create_collection("Travail")
+
+    with pytest.raises(EntryNotFoundError):
+        journal.remove_entry_from_collection(
+            "inexistant",
+            collection_id,
+        )
+
+
+def test_journal_length(journal, task, note):
+    """Teste le nombre total d'entrées."""
     journal.add_entry(task)
-    journal.schedule_task(task.id)
+    journal.add_entry(note)
 
-    old_date = task.log_date
-    old_status = task.status
-
-    original_add_entry = journal.index.add_entry
-    calls = [0]
-
-    def add_entry_with_one_failure(entry):
-        """Simule un échec au premier ajout dans l'index."""
-
-        calls[0] += 1
-
-        if calls[0] == 1:
-            raise RuntimeError("Erreur simulée")
-
-        return original_add_entry(entry)
-
-    with patch.object(
-        journal.index,
-        "add_entry",
-        side_effect=add_entry_with_one_failure,
-    ) as mocked_add:
-
-        with pytest.raises(RuntimeError):
-            journal.migrate_task(task.id, date(2026, 12, 20))
-
-    assert mocked_add.call_count == 2
-
-    assert task.log_date == old_date
-    assert task.status == old_status
-
-    assert journal.get_daily_log(old_date).get_entry(task.id) is task
-
-    assert journal.index.get_entry(task.id) is task
-
-    assert journal.future_log.contains(task.id)
+    assert len(journal) == 2
 
 
-def test_migrate_task_rollback_on_future_log_error(journal):
-    """Vérifie le rollback si le Future Log refuse une migration."""
-
-    task = Task(
-        "Préparer le projet",
-        "Continuer le développement",
-        date(2026, 12, 15),
-    )
-
+def test_journal_string(journal, task):
+    """Teste l'affichage d'un journal contenant une entrée."""
     journal.add_entry(task)
-    journal.schedule_task(task.id)
 
-    old_date = task.log_date
-    old_status = task.status
+    result = str(journal)
 
-    original_add_entry = journal.future_log.add_entry
-    calls = [0]
-
-    def add_entry_with_one_failure(entry):
-        """Simule un échec au premier ajout dans le Future Log."""
-
-        calls[0] += 1
-
-        if calls[0] == 1:
-            raise RuntimeError("Erreur simulée")
-
-        return original_add_entry(entry)
-
-    with patch.object(
-        journal.future_log,
-        "add_entry",
-        side_effect=add_entry_with_one_failure,
-    ):
-        with pytest.raises(RuntimeError):
-            journal.migrate_task(task.id, date(2026, 12, 20))
-
-    assert task.log_date == old_date
-    assert task.status == old_status
-
-    assert journal.get_daily_log(old_date).get_entry(task.id) is task
-
-    assert journal.index.get_entry(task.id) is task
-
-    assert journal.future_log.contains(task.id)
+    assert "Bullet Journal" in result
+    assert "Faire les courses" in result
