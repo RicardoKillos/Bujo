@@ -1,10 +1,12 @@
-"""Gestion d'un journal quotidien (Daily Log) du Bullet Journal."""
+"""Tests unitaires pour la classe DailyLog."""
 
 from datetime import date, datetime
-from typing import Dict, List
 
-from .entries import Entry, Event, Note, Task, TaskStatus
-from .exeptions import (
+import pytest
+
+from main.daily_log import DailyLog
+from main.entries import Event, Note, Signifier, Task
+from main.exeptions import (
     EntryAlreadyExistsError,
     EntryNotFoundError,
     InvalidDateError,
@@ -12,88 +14,70 @@ from .exeptions import (
 )
 
 
-class DailyLog:
-    """Journal quotidien regroupant les entrées d'une journée précise."""
+def test_daily_log_init_and_invalid_date():
+    """Vérifie l'initialisation d'un DailyLog et le rejet des dates."""
+    day = date(2026, 12, 12)
+    daily = DailyLog(day)
+    assert daily.log_date == day
+    assert len(daily) == 0
+    assert "(Aucune entrée)" in str(daily)
 
-    def __init__(self, log_date: date) -> None:
-        """Initialise un Daily Log pour une date donnée."""
-        if isinstance(log_date, datetime) or not isinstance(log_date, date):
-            raise InvalidDateError("La date du Daily Log est invalide.")
-        self._log_date: date = log_date
-        self._entries: Dict[str, Entry] = {}
+    with pytest.raises(InvalidDateError):
+        DailyLog("2026-12-12")
+    with pytest.raises(InvalidDateError):
+        DailyLog(datetime(2026, 12, 12, 10, 0))
 
-    @property
-    def log_date(self) -> date:
-        """Date associée à ce Daily Log."""
-        return self._log_date
 
-    def add_entry(self, entry: Entry) -> str:
-        """Ajoute une entrée au Daily Log et retourne son identifiant."""
-        if not isinstance(entry, Entry):
-            raise InvalidEntryTypeError(
-                "L'objet ajouté doit être une entrée du Bullet Journal."
-            )
-        if entry.log_date != self._log_date:
-            raise InvalidDateError(
-                "La date de l'entrée ne correspond pas au Daily Log."
-            )
-        if entry.id in self._entries:
-            raise EntryAlreadyExistsError(
-                f"Une entrée avec l'identifiant {entry.id} existe déjà."
-            )
-        self._entries[entry.id] = entry
-        return entry.id
+def test_daily_log_add_get_remove_and_errors():
+    """Vérifie l'ajout, la récupération, la suppression et les erreurs."""
+    day = date(2026, 12, 12)
+    daily = DailyLog(day)
+    task = Task("Finir niveau 2", "", day, Signifier.PRIORITY)
 
-    def get_entry(self, entry_id: str) -> Entry:
-        """Récupère une entrée du Daily Log par son identifiant."""
-        if not isinstance(entry_id, str) or not entry_id:
-            raise EntryNotFoundError("L'identifiant fourni est invalide.")
-        try:
-            return self._entries[entry_id]
-        except KeyError:
-            raise EntryNotFoundError(
-                f"Aucune entrée trouvée avec l'identifiant : {entry_id}"
-            ) from None
+    entry_id = daily.add_entry(task)
+    assert entry_id == task.id
+    assert len(daily) == 1
+    assert daily.get_entry(entry_id) is task
 
-    def remove_entry(self, entry_id: str) -> None:
-        """Supprime une entrée du Daily Log par son identifiant."""
-        entry = self.get_entry(entry_id)
-        del self._entries[entry.id]
+    with pytest.raises(InvalidEntryTypeError):
+        daily.add_entry("pas une entrée")
+    with pytest.raises(InvalidDateError):
+        daily.add_entry(Task("Autre jour", "", date(2026, 12, 13)))
+    with pytest.raises(EntryAlreadyExistsError):
+        daily.add_entry(task)
+    with pytest.raises(EntryNotFoundError):
+        daily.get_entry("")
+    with pytest.raises(EntryNotFoundError):
+        daily.get_entry("inconnu")
 
-    def list_entries(self) -> List[Entry]:
-        """Renvoie toutes les entrées du Daily Log."""
-        return list(self._entries.values())
+    daily.remove_entry(entry_id)
+    assert len(daily) == 0
+    with pytest.raises(EntryNotFoundError):
+        daily.remove_entry(entry_id)
 
-    def list_tasks(self) -> List[Task]:
-        """Renvoie toutes les tâches du Daily Log."""
-        return [entry for entry in self._entries.values() if isinstance(entry, Task)]
 
-    def list_pending_tasks(self) -> List[Task]:
-        """Renvoie les tâches encore à faire du Daily Log."""
-        return [task for task in self.list_tasks() if task.status == TaskStatus.TODO]
+def test_daily_log_filters_and_render():
+    """Vérifie les filtres par type et l'affichage rapid logging."""
+    day = date(2026, 12, 12)
+    daily = DailyLog(day)
+    t1 = Task("À faire", "", day, Signifier.PRIORITY)
+    t2 = Task("Faite", "", day)
+    t2.mark_as_completed()
+    event = Event("Réunion", "", day, day)
+    note = Note("Idée", "", day, Signifier.IDEA)
 
-    def list_events(self) -> List[Event]:
-        """Renvoie tous les événements du Daily Log."""
-        return [entry for entry in self._entries.values() if isinstance(entry, Event)]
+    for entry in (t1, t2, event, note):
+        daily.add_entry(entry)
 
-    def list_notes(self) -> List[Note]:
-        """Renvoie toutes les notes du Daily Log."""
-        return [entry for entry in self._entries.values() if isinstance(entry, Note)]
+    assert daily.list_entries() == [t1, t2, event, note]
+    assert daily.list_tasks() == [t1, t2]
+    assert daily.list_pending_tasks() == [t1]
+    assert daily.list_events() == [event]
+    assert daily.list_notes() == [note]
 
-    def render(self) -> str:
-        """Affiche le Daily Log avec les symboles du rapid logging."""
-        header = f"=== Daily Log : {self._log_date.isoformat()} ==="
-        if not self._entries:
-            return f"{header}\n(Aucune entrée)"
-        lines = [header]
-        for entry in self._entries.values():
-            lines.append(entry.format_line())
-        return "\n".join(lines)
-
-    def __len__(self) -> int:
-        """Renvoie le nombre d'entrées dans le Daily Log."""
-        return len(self._entries)
-
-    def __str__(self) -> str:
-        """Retourne la représentation textuelle du Daily Log."""
-        return self.render()
+    rendered = daily.render()
+    assert "=== Daily Log : 2026-12-12 ===" in rendered
+    assert "* • À faire" in rendered
+    assert "× Faite" in rendered
+    assert "○ Réunion (2026-12-12)" in rendered
+    assert "! – Idée" in rendered
