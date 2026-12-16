@@ -1,9 +1,8 @@
 """Exceptions personnalisées du Bullet Journal."""
-
-
 from .logger import get_logger
 
 logger = get_logger(__name__)
+
 
 class BujoError(Exception):
     """Exception de base pour toutes les erreurs du Bullet Journal."""
