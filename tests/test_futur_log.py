@@ -49,6 +49,7 @@ def note():
         date(2027, 3, 5),
     )
 
+
 def test_future_log_init(future_log):
     """Teste l'initialisation du FutureLog."""
     assert len(future_log) == 0
@@ -64,6 +65,7 @@ def test_future_log_properties(future_log, task):
     assert future_log.entries == [task]
     assert future_log.count == 1
     assert future_log.is_empty is False
+
 
 def test_add_entry(future_log, task):
     """Teste l'ajout d'une tâche."""
@@ -100,6 +102,7 @@ def test_add_duplicate_entry(future_log, task):
         future_log.add_entry(task)
 
     assert len(future_log) == 1
+
 
 def test_get_entry(future_log, task):
     """Teste la récupération d'une entrée par son identifiant."""
