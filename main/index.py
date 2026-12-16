@@ -80,6 +80,14 @@ class Index:
             if not self._by_signifier[entry.signifier]:
                 del self._by_signifier[entry.signifier]
 
+    def get_entry(self, entry_id: str) -> Entry:
+        """Recherche une entrée indexée par son identifiant."""
+        if not isinstance(entry_id, str) or entry_id not in self._entries:
+            raise EntryNotFoundError(
+                f"Aucune entrée indexée avec l'identifiant : {entry_id}"
+            )
+        return self._entries[entry_id]
+
     def search_by_date(self, log_date: date) -> List[Entry]:
         """Recherche les entrées indexées pour une date précise."""
         if isinstance(log_date, datetime) or not isinstance(log_date, date):
