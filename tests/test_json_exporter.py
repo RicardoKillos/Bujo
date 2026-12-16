@@ -9,6 +9,7 @@ from main.entries import Task, Event, Note, Signifier, TaskStatus
 from main.exceptions import InvalidEntryTypeError
 from main.daily_log import DailyLog
 
+
 @pytest.fixture
 def log_date():
     return date(2026, 12, 16)
@@ -295,6 +296,7 @@ def test_dict_to_entry_unknown_type(exporter):
 
     with pytest.raises(InvalidEntryTypeError):
         exporter.dict_to_entry(data)
+
 
 def test_export_to_dict_empty_journal(exporter):
     result = exporter.export_to_dict()
